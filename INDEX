@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="UTF-8">
+<title>OUVIDORIA / TELEFONE</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{height:100vh;background:#f5f6f8;overflow:hidden;}
+#loginScreen{height:100vh;display:flex;justify-content:center;align-items:center;}
+.container{width:920px;height:500px;background:white;border-radius:20px;overflow:hidden;display:flex;box-shadow:0 25px 60px rgba(0,0,0,0.15);}
+.left{width:50%;position:relative;overflow:hidden;padding:60px 50px;color:white;background:linear-gradient(135deg,#1e3f7a 0%,#2f5fb3 45%,#a7d4ff 100%);}
+.glass{position:absolute;transform:rotate(45deg);}
+.glass1{width:420px;height:420px;top:120px;left:-160px;background:linear-gradient(135deg,rgba(0,0,0,0.25),rgba(0,0,0,0.05));}
+.glass2{width:340px;height:340px;top:-60px;left:-40px;background:linear-gradient(135deg,rgba(255,255,255,0.25),rgba(255,255,255,0.05));}
+.glass3{width:360px;height:360px;top:-120px;right:-140px;background:linear-gradient(135deg,rgba(255,255,255,0.35),rgba(255,255,255,0.05));}
+.glass4{width:260px;height:260px;bottom:-120px;right:-60px;background:linear-gradient(135deg,rgba(0,0,0,0.2),rgba(0,0,0,0.05));}
+.title{position:relative;z-index:2;font-size:24px;line-height:1.5;}
+.right{width:50%;display:flex;align-items:center;justify-content:center;position:relative;}
+.login-box{width:70%;text-align:center;}
+.icon{width:85px;height:85px;margin:0 auto 15px;background:linear-gradient(135deg,#6fa1e2,#2f4f7f);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.icon svg{width:40px;height:40px;stroke:white;stroke-width:2;fill:none;}
+.login-title{font-size:22px;color:#2f4f7f;margin-bottom:35px;}
+.input{margin-bottom:25px;text-align:left;}
+input{width:100%;border:none;border-bottom:1px solid #ccc;padding:10px;outline:none;}
+.btn{width:100%;padding:13px;border-radius:25px;border:none;background:linear-gradient(135deg,#6fa1e2,#2f4f7f);color:white;cursor:pointer;}
+.bottom-text{position:absolute;bottom:20px;width:100%;text-align:center;font-size:12px;color:#9a9a9a;}
+.criar-user{margin-top:15px;font-size:13px;color:#2f4f7f;text-decoration:underline;cursor:pointer;transition:0.2s;}
+.criar-user:hover{opacity:0.7;}
+#app{display:none;height:100%;width:100%;background:#f1f4f9;}
+.layout{display:flex;height:100%;padding:20px;gap:0;}
+.sidebar{width:260px;background:linear-gradient(160deg,#1e3f7a,#2f5fb3);border-radius:20px 0 0 20px;padding:28px 18px;display:flex;flex-direction:column;position:relative;z-index:2;}
+.sidebar::after{content:"";position:absolute;right:-18px;top:0;width:36px;height:100%;background:#f1f4f9;border-radius:30px;}
+.logo{font-size:17px;font-weight:500;color:white;margin-bottom:32px;line-height:1.35;padding-left:2px;letter-spacing:0.2px;}
+.menu{display:flex;flex-direction:column;gap:6px;}
+.menu-item{display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;cursor:pointer;color:rgba(255,255,255,0.75);position:relative;transition:background 0.25s ease,color 0.25s ease,transform 0.2s ease;}
+.menu-item i{width:18px;height:18px;}
+.menu-item:hover{background:rgba(255,255,255,0.08);color:white;transform:translateX(4px);}
+.menu-item.active{background:white;color:#1e3f7a;font-weight:500;}
+.menu-item.active::after{content:"";position:absolute;right:-18px;width:36px;height:100%;background:white;border-radius:0;top:0;}
+.menu-text{font-size:14px;}
+.main{flex:1;display:flex;background:transparent;height:100%;}
+.content{width:100%;background:white;border-radius:0 20px 20px 0;padding:16px 18px;box-shadow:0 25px 60px rgba(0,0,0,0.08);display:flex;flex-direction:column;overflow:hidden;height:100%;}
+.header-premium{height:50px;display:flex;justify-content:space-between;align-items:flex-start;padding:8px 16px 0 16px;border-radius:14px;background:linear-gradient(135deg,#ffffff 0%,#eef3fb 100%);margin-bottom:4px;}
+.header-left{font-size:18px;font-weight:600;color:#1e3f7a;line-height:1.15;margin-top:0;}
+.header-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;position:relative;margin-top:-2px;}
+.user-info-premium{font-size:13px;color:#1e3f7a;z-index:2;line-height:1.1;}
+.user-date{font-size:11px;color:#64748b;font-weight:500;letter-spacing:0.3px;}
+.card{background:white;border-radius:18px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,0.06),0 2px 8px rgba(0,0,0,0.04);transition:0.25s ease;}
+.card:hover{transform:translateY(-2px);}
+.card-ligacao{background:linear-gradient(180deg,#ffffff,#f8fbff);border-radius:16px;padding:10px;box-shadow:0 10px 25px rgba(30,63,122,0.08),0 2px 6px rgba(30,63,122,0.05);display:flex;flex-direction:column;gap:6px;border:1px solid rgba(30,63,122,0.08);height:fit-content;transition:0.25s ease;}
+.card-ligacao:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(30,63,122,0.15),0 6px 12px rgba(30,63,122,0.08);}
+.card-ligacao.compacto{padding:8px 10px;gap:4px;border-radius:12px;}
+.card-ligacao.compacto .avatar-mini{width:30px;height:30px;font-size:11px;top:0;}
+.card-ligacao.compacto .resp{font-size:12px;}
+.card-ligacao.compacto .badge{font-size:10px;padding:4px 8px;}
+.card-ligacao.compacto .dados{font-size:11px;gap:2px;}
+.card-ligacao.compacto .btn-msg{padding:6px;font-size:10px;margin-top:4px;}
+@keyframes pulseCard{0%{transform:scale(1);}50%{transform:scale(1.02);}100%{transform:scale(1);}}
+.topo-ligacao{display:flex;justify-content:space-between;align-items:center;margin-bottom:-4px;}
+.resp-wrap{display:flex;align-items:center;gap:5px;}
+.avatar-mini{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2f5fb3,#6fa1e2);color:white;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;box-shadow:0 8px 18px rgba(47,95,179,0.35);position:relative;top:-8px;}
+.resp{font-size:14px;font-weight:600;color:#1e3f7a;display:flex;align-items:center;}
+.badge{font-size:12px;padding:6px 10px;border-radius:20px;font-weight:600;}
+.t1{background:#2f5fb3;color:white;}
+.t2{background:#facc15;color:#7a5d00;}
+.t3{background:#ef4444;color:white;}
+.proxima-ligacao{font-size:10px;color:#64748b;padding:0;background:transparent;font-weight:500;}
+.linha-div{height:1px;background:rgba(30,63,122,0.12);margin:4px 0;}
+.dados{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#334155;}
+.btn-msg{margin-top:auto;width:100%;border:none;padding:8px;border-radius:9px;font-size:13px;background:linear-gradient(135deg,#2f5fb3,#1e3f7a);color:white;cursor:pointer;}
+.ligacoes-grid{display:grid;gap:12px;margin-top:5px;grid-template-columns:repeat(3,1fr);align-items:start;width:100%;min-width:0;}
+@media(min-width:1400px){.ligacoes-grid{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:900px){.ligacoes-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.ligacoes-grid{grid-template-columns:1fr;}}
+.fila-destaque-novo{padding:20px;border-radius:18px;background:linear-gradient(135deg,#1e3f7a,#2f5fb3 60%,#3b82f6);box-shadow:0 20px 45px rgba(30,63,122,0.35);color:white;margin:8px;position:relative;overflow:hidden;}
+.fila-destaque-novo::after{content:"";position:absolute;width:220px;height:220px;top:-100px;right:-60px;background:linear-gradient(135deg,rgba(255,255,255,0.25),transparent);transform:rotate(45deg);pointer-events:none;}
+.fila-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.equipe-select{display:flex;align-items:center;gap:6px;font-size:12px;opacity:0.9;}
+.equipe-select select{border:none;border-radius:14px;padding:6px 12px;font-size:12px;background:white;color:#1e3f7a;box-shadow:0 4px 10px rgba(0,0,0,0.1);outline:none;cursor:pointer;}
+.fila-label-topo{font-size:11px;letter-spacing:1px;opacity:0.7;}
+.fila-conteudo{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.15);border-radius:14px;padding:10px 14px;}
+.fila-esquerda{display:flex;align-items:center;gap:12px;}
+.avatar-fake{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#ffffff,#dbeafe);border:3px solid rgba(255,255,255,0.7);}
+.nome-novo{font-size:20px;font-weight:600;}
+.fila-botoes-novo{display:flex;gap:8px;}
+.fila-botoes-novo button{border:none;padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
+.btn-atribuir{background:linear-gradient(135deg,#22c55e,#16a34a);color:white;padding:10px 18px;border-radius:10px;border:none;cursor:pointer;transition:0.22s ease;}
+.btn-atribuir:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(34,197,94,0.5);}
+.btn-ausente{background:#e75b5b;color:white;padding:10px 18px;border-radius:10px;border:none;cursor:pointer;transition:0.22s ease;}
+.btn-ausente:hover{transform:translateY(-1px);}
+.btn-cadastrar-final{background:linear-gradient(135deg,#2f5fb3,#1e3f7a);color:white;padding:12px 18px;border-radius:12px;font-weight:600;min-width:190px;box-shadow:0 12px 24px rgba(30,63,122,0.2);font-size:13px;position:relative;overflow:hidden;border:none;cursor:pointer;transition:0.22s ease;}
+.btn-cadastrar-final::after{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent);transition:0.6s;}
+.btn-cadastrar-final:hover::after{left:100%;}
+.btn-cadastrar-final:hover{transform:translateY(-1px);}
+.copiar{padding:5px 10px;font-size:10px;border-radius:6px;cursor:pointer;transition:0.22s ease;background:#1e3f7a;color:white;border:none;}
+.danger{background:#ef4444;color:white;border:none;padding:5px 10px;font-size:10px;border-radius:6px;cursor:pointer;}
+.btn-sistema{border:1px solid #adc0d9;border-radius:4px;padding:6px 12px;font-size:11px;font-weight:500;cursor:pointer;transition:all 0.2s;min-width:110px;}
+.btn-azul{background:linear-gradient(to bottom,#4a8cf0 0%,#1e5bb8 100%);color:white;border-color:#1a4d9c;}
+.btn-verde{background:linear-gradient(to bottom,#5cc085 0%,#3a945d 100%);color:white;border-color:#2d7a4a;}
+.btn-cinza{background:linear-gradient(to bottom,#f0f2f5 0%,#d8dbe2 100%);color:#475569;border-color:#b0b8c4;}
+.btn-sistema:hover{filter:brightness(1.1);}
+.diff-main-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:100%;align-items:stretch;}
+.diff-left-col,.diff-right-col{display:flex;flex-direction:column;gap:12px;min-height:0;}
+.cadastro-card h3,.preview-premium h3,.mensagem-premium h3{margin-bottom:10px;font-size:14px;color:#2f4f7f;}
+.cadastro-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:10px;}
+.field-wrap label{display:block;margin-bottom:4px;font-size:11px;color:#64748b;}
+.field-wrap input,.cadastro-grid input{width:100%;border:1px solid #d9e2ef;border-radius:10px;padding:8px 10px;outline:none;transition:0.2s ease;background:#fbfdff;font-size:12px;color:#1e293b;}
+.field-wrap input:focus,.cadastro-grid input:focus{border-color:#2f5fb3;background:white;box-shadow:0 0 0 3px rgba(47,95,179,0.15);}
+.field-full{margin-top:4px;}
+.cadastro-final-row.esquerda{display:flex;justify-content:flex-start;margin-top:6px;}
+.preview-premium{height:260px;display:flex;flex-direction:column;justify-content:center;}
+.mensagem-premium{display:flex;flex-direction:column;}
+.mensagem-premium textarea{width:100%;height:100%;min-height:120px;border:1px solid #d9e2ef;border-radius:10px;padding:10px;font-size:12px;resize:none;outline:none;}
+.mensagem-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.mensagem-header h3{margin:0;}
+.active-chat{background:linear-gradient(135deg,#e3ecfb,#f1f6ff);border-left:4px solid #2f5fb3;}
+.chat-item{padding:12px;border-radius:12px;cursor:pointer;background:white;transition:0.25s ease;}
+.chat-item:hover{background:#eef3fb;transform:translateX(3px);}
+.dashboard-wrap{display:flex;flex-direction:column;margin-top:4px;height:calc(100% - 58px);overflow:hidden;}
+.dashboard-top{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:6px;}
+.kpi-card{background:#ffffff;border-radius:10px;padding:5px 8px;box-shadow:0 2px 6px rgba(30,63,122,0.07);border:1px solid #edf2f7;display:flex;flex-direction:column;justify-content:center;min-height:34px;}
+.kpi-lg{background:linear-gradient(135deg,#ffffff 0%,#f8fbff 100%);}
+.kpi-sm.sucesso{background:linear-gradient(135deg,#ffffff 0%,#f2fbf6 100%);}
+.kpi-sm.semsucesso{background:linear-gradient(135deg,#ffffff 0%,#fff5f5 100%);}
+.kpi-sm.nota{background:linear-gradient(135deg,#ffffff 0%,#f5f7ff 100%);}
+.kpi-label{font-size:8px;font-weight:700;color:#64748b;margin-bottom:1px;}
+.kpi-value{font-size:15px;font-weight:800;color:#1e3f7a;line-height:1;}
+.dashboard-main{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;min-height:0;overflow:hidden;height:100%;}
+.dashboard-left,.dashboard-right{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden;}
+.dashboard-card{background:#ffffff;border-radius:14px;padding:10px;box-shadow:0 4px 12px rgba(30,63,122,0.08);border:1px solid #edf2f7;min-height:0;}
+.dashboard-card-title{font-size:11px;font-weight:700;color:#1e3f7a;margin-bottom:6px;}
+.calendario-card{padding:8px;}
+.calendar-header{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px;}
+.calendar-title{font-size:15px;font-weight:700;color:#1e3f7a;}
+.calendar-nav{width:24px;height:24px;border:none;border-radius:7px;background:#f1f5f9;color:#1e3f7a;font-size:14px;cursor:pointer;}
+.calendar-weekdays{display:grid;grid-template-columns:repeat(7,1fr);background:#f8faff;border:1px solid #edf2f7;border-bottom:none;border-radius:14px 14px 0 0;overflow:hidden;}
+.calendar-weekdays div{text-align:center;font-size:12px;font-weight:700;color:#64748b;padding:5px 2px;border-right:1px solid #edf2f7;}
+.calendar-weekdays div:last-child{border-right:none;}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid #edf2f7;border-top:none;border-radius:0 0 14px 14px;overflow:hidden;}
+.calendar-day{height:42px;background:#ffffff;border-right:1px solid #edf2f7;border-top:1px solid #edf2f7;position:relative;padding:4px 6px;transition:all 0.18s ease;}
+.calendar-day *{font-size:10px !important;}
+.calendar-day:nth-child(7n){border-right:none;}
+.calendar-day:hover{background:#fbfdff;}
+.calendar-day.other-month{background:#fcfcfd;}
+.day-number{font-size:12px;color:#94a3b8;font-weight:600;}
+.day-ligacoes{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:38px;height:38px;padding:0 8px;border-radius:12px;background:linear-gradient(135deg,#eaf3ff 0%,#d7eaff 100%);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#2f6fda;cursor:pointer;box-shadow:0 6px 14px rgba(47,111,218,0.14);}
+.velocimetro-card{display:flex;flex-direction:column;}
+.grafico-card{flex:1;min-height:0;display:flex;flex-direction:column;}
+.resumo-card{min-height:0;}
+.gauge-svg-wrap{display:flex;flex-direction:column;align-items:center;padding:4px 0;}
+.gauge-svg-val{font-size:20px;font-weight:800;color:#1e3f7a;text-align:center;margin-top:2px;}
+.gauge-svg-sub{font-size:10px;color:#64748b;font-weight:600;text-align:center;}
+.resumo-item{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #edf2f7;font-size:11px;color:#475569;}
+.resumo-item:last-child{border-bottom:none;}
+.resumo-item strong{color:#1e3f7a;font-size:14px;}
+.vazio{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;}
+.vazio-icon{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#eef3fb,#dbeafe);display:flex;align-items:center;justify-content:center;font-size:32px;}
+.vazio-titulo{font-size:20px;font-weight:600;color:#334155;}
+.toast{position:fixed;bottom:30px;right:30px;background:#1e3f7a;color:white;padding:14px 20px;border-radius:12px;box-shadow:0 15px 30px rgba(0,0,0,0.2);opacity:0;transform:translateY(20px);transition:0.3s ease;z-index:9999;}
+.toast.show{opacity:1;transform:translateY(0);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes piscar{0%{border-color:#ef4444;box-shadow:0 0 0 2px rgba(239,68,68,0.3);}50%{border-color:#ef4444;box-shadow:0 0 0 6px rgba(239,68,68,0.1);}100%{border-color:#ef4444;box-shadow:0 0 0 2px rgba(239,68,68,0.3);}}
+.piscar{animation:piscar 1s infinite;}
+.switch{position:relative;display:inline-block;width:34px;height:20px;}
+.switch input{opacity:0;width:0;height:0;}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:#ccc;transition:0.4s;border-radius:20px;}
+.slider:before{position:absolute;content:"";height:14px;width:14px;left:3px;bottom:3px;background-color:white;transition:0.4s;border-radius:50%;}
+input:checked+.slider{background-color:#1e3f7a;}
+input:checked+.slider:before{transform:translateX(14px);}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.25);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:center;z-index:999;}
+.modal-crm{width:420px;background:#ffffff;border-radius:18px;padding:20px;box-shadow:0 25px 60px rgba(0,0,0,0.18);animation:fadeUp 0.25s ease;}
+.modal-header{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:#334155;}
+.header-left-modal{display:flex;align-items:center;gap:6px;}
+.modal-close{cursor:pointer;opacity:0.6;}
+.modal-close:hover{opacity:1;}
+.modal-divider{height:1px;background:#e2e8f0;margin:10px 0 15px 0;}
+.modal-body{font-size:13px;color:#475569;line-height:1.8;}
+.modal-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+.btn-modal-blue{flex:1;border:none;border-radius:10px;padding:12px;font-size:12px;font-weight:500;cursor:pointer;background:#1e3f7a;color:white;transition:0.2s;min-width:90px;}
+.btn-modal-blue:hover{background:#2f5fb3;}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:flex;justify-content:center;align-items:center;z-index:999;}
+.modal-box{background:white;padding:25px;border-radius:14px;width:300px;text-align:center;}
+.modal-backdrop{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;}
+.btn-cancelar{background:#f1f5f9;color:#64748b;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:bold;}
+.modal-dashboard-dia{width:640px;max-width:92vw;padding:0;overflow:hidden;border-radius:22px;}
+.modal-dashboard-header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #edf2f7;background:linear-gradient(135deg,#ffffff 0%,#f8fbff 100%);}
+.modal-dashboard-header h3{margin:0;color:#1e3f7a;font-size:18px;}
+.modal-close-x{border:none;background:none;font-size:28px;color:#94a3b8;cursor:pointer;line-height:1;}
+.modal-dashboard-total{padding:14px 22px 0 22px;font-size:13px;font-weight:700;color:#64748b;}
+.modal-dashboard-lista{max-height:420px;overflow-y:auto;padding:16px 22px 8px 22px;}
+.modal-dashboard-item{border:1px solid #edf2f7;border-radius:16px;padding:14px 16px;margin-bottom:12px;background:#ffffff;}
+.modal-dashboard-item strong{color:#1e3f7a;font-size:14px;}
+.modal-dashboard-item .linha{margin-top:6px;font-size:12px;color:#64748b;}
+.modal-dashboard-footer{padding:0 22px 20px 22px;display:flex;justify-content:flex-end;}
+.bloco-textos{margin-top:15px;display:flex;flex-direction:column;gap:10px;width:100%;}
+.box-texto textarea{width:100%;height:75px;border-radius:10px;border:1px solid #cbd5e1;padding:9px;font-size:11px;resize:none;background:#f8fafc;}
+.btn-copy{margin-top:5px;background:#1e3f7a;color:white;border:none;padding:6px;border-radius:6px;font-size:11px;cursor:pointer;}
+.btn-msg{position:relative;z-index:5;pointer-events:auto;}
+.proxima-ligacao,.contador{pointer-events:none;}
+/* REMISSOES */
+.rem-card{background:white;border-radius:14px;padding:12px;box-shadow:0 4px 14px rgba(30,63,122,.07);border:1px solid transparent;}
+.rem-label{font-size:10px;font-weight:700;text-transform:uppercase;color:#64748b;letter-spacing:.4px;margin:8px 0 3px;display:block;}
+.rem-input,.rem-textarea{width:100%;padding:8px 12px;border-radius:9px;border:1px solid #e2e8f0;background:#f8faff;color:#1e293b;font-size:12px;outline:none;transition:.2s;font-family:inherit;}
+.rem-input:focus,.rem-textarea:focus{border-color:#1e3f7a;background:white;box-shadow:0 0 0 2px rgba(30,63,122,.12);}
+.rem-btn{width:100%;padding:9px;border:none;border-radius:9px;background:linear-gradient(160deg,#1e3f7a,#2f5fb3);color:white;font-weight:700;font-size:12px;cursor:pointer;transition:.2s;margin-top:3px;flex-shrink:0;}
+.rem-btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.rem-btn.cinza{background:#94a3b8;}
+.rem-btn-verde{background:linear-gradient(135deg,#22c55e,#16a34a)!important;}
+.rem-btn-sm{padding:5px 10px;font-size:10px;border:none;border-radius:7px;cursor:pointer;font-weight:600;transition:.2s;}
+.rem-kpi{background:linear-gradient(135deg,#f8faff,#eef4ff);border-radius:9px;padding:6px 8px;text-align:center;border:1px solid #e2e8f0;}
+.rem-kpi-label{font-size:9px;font-weight:700;text-transform:uppercase;color:#94a3b8;letter-spacing:.3px;}
+.rem-kpi-val{font-size:16px;font-weight:800;color:#1e3f7a;margin-top:1px;}
+.rem-hist-item{display:flex;justify-content:space-between;align-items:center;background:#f8faff;padding:6px 10px;border-radius:9px;font-size:11px;font-weight:600;color:#1e293b;border:1px solid #e2e8f0;}
+.rem-tabela-wrap{flex:1;overflow-y:auto;border-radius:10px;background:white;box-shadow:0 2px 8px rgba(30,63,122,.06);min-height:0;border:1px solid #e2e8f0;}
+.rem-tabela{width:100%;border-collapse:collapse;font-size:11px;}
+.rem-tabela thead th{position:sticky;top:0;background:#f8faff;padding:8px 10px;font-size:9px;font-weight:700;color:#64748b;text-align:center;border-bottom:2px solid #e2e8f0;text-transform:uppercase;}
+.rem-tabela td{padding:8px 10px;text-align:center;border-bottom:1px solid #f1f5f9;color:#475569;}
+.rem-tabela tr:hover td{background:#f8faff;}
+.rem-check-ok{color:#10b981;font-size:14px;font-weight:800;}
+.rem-check-pend{color:#ff6666;font-size:14px;}
+.rem-row-ok{background:rgba(16,185,129,.05)!important;}
+.rem-prox-num{font-size:24px;font-weight:800;color:#1e3f7a;text-align:center;letter-spacing:-1px;margin:6px 0;min-height:34px;}
+.rem-resultado{width:100%;padding:8px;border:2px dashed #e2e8f0;border-radius:9px;background:white;font-size:11px;color:#475569;resize:none;outline:none;font-family:inherit;}
+.rem-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:9999;}
+.rem-modal-box{background:white;padding:24px;border-radius:16px;width:500px;max-width:90vw;max-height:85vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.35);}
+.rem-modal-titulo{color:#1e3f7a;border-bottom:2px solid #2f5fb3;padding-bottom:10px;margin-bottom:14px;font-size:16px;font-weight:800;}
+.rem-resumo-item{margin:8px 0;font-size:13px;border-bottom:1px solid #f1f5f9;padding-bottom:6px;color:#334155;}
+.rem-resumo-label{font-weight:700;color:#64748b;display:inline-block;min-width:180px;}
+.rem-alerta-pi{background:#fff3cd;color:#856404;padding:10px;border-radius:8px;margin-top:12px;font-size:12px;line-height:1.5;}
+.rem-modal-footer{margin-top:18px;display:flex;justify-content:flex-end;gap:10px;}
+.rem-linha-laranja{background-color:#ff9900!important;height:6px!important;border:none!important;}
+.rem-linha-laranja td{color:#ff9900!important;padding:0!important;font-size:12px;line-height:6px;font-weight:900;}
+/* ALARME */
+.alarm-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:10px;max-width:740px;margin-left:auto;margin-right:auto;}
+.alarm-card{background:white;border-radius:16px;padding:18px 20px;box-shadow:0 4px 14px rgba(30,63,122,.08);border:1px solid #edf2f7;}
+.alarm-title{font-size:13px;font-weight:800;color:#1e3f7a;margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px;}
+.alarm-dur{font-size:13px;color:#64748b;font-weight:600;margin-bottom:11px;}
+.alarm-time-wrap{display:flex;align-items:center;gap:10px;justify-content:center;}
+.alarm-time-label{font-size:10px;color:#64748b;font-weight:700;}
+.alarm-time-input{padding:10px 8px;border:2px solid #e2e8f0;border-radius:10px;font-size:20px;font-weight:800;color:#1e3f7a;outline:none;width:120px;text-align:center;background:#f8faff;transition:.2s;}
+.alarm-time-input:focus{border-color:#2f5fb3;box-shadow:0 0 0 3px rgba(47,95,179,.12);}
+.alarm-status{font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;margin-top:8px;display:inline-block;}
+.alarm-status.aguardando{background:#f1f5f9;color:#94a3b8;}
+.alarm-status.ativa{background:#dcfce7;color:#16a34a;}
+.alarm-save-btn{width:100%;max-width:740px;display:block;margin:12px auto 0;padding:12px;border:none;border-radius:10px;background:linear-gradient(160deg,#1e3f7a,#2f5fb3);color:white;font-weight:700;font-size:13px;cursor:pointer;}
+.alarm-popup-overlay{position:fixed;inset:0;background:rgba(5,15,40,.96);z-index:9998;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;}
+.alarm-popup-user{font-size:22px;font-weight:700;color:rgba(255,255,255,.65);letter-spacing:1px;}
+.alarm-popup-title{font-size:72px;font-weight:900;color:white;line-height:1;}
+.alarm-popup-sub{font-size:18px;color:rgba(255,255,255,.5);font-weight:600;}
+.alarm-popup-btns{display:flex;gap:20px;margin-top:10px;}
+.alarm-popup-btn-init{padding:18px 52px;font-size:20px;font-weight:800;border:none;border-radius:14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:white;cursor:pointer;}
+.alarm-popup-btn-adiar{padding:18px 40px;font-size:18px;font-weight:800;border:2px solid rgba(255,255,255,.3);border-radius:14px;background:rgba(255,255,255,.1);color:white;cursor:pointer;}
+.flip-overlay{position:fixed;inset:0;background:rgba(5,15,40,.98);z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;}
+.flip-titulo{font-size:18px;font-weight:700;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:3px;}
+.flip-digit{width:80px;height:110px;background:linear-gradient(180deg,#2f5fb3 0%,#2f5fb3 48%,#1e3f7a 52%,#1e3f7a 100%);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:70px;font-weight:900;color:#fff;position:relative;box-shadow:0 8px 20px rgba(0,0,0,.5);}
+.flip-digit::after{content:'';position:absolute;top:50%;left:0;width:100%;height:1px;background:rgba(0,0,0,.6);}
+.flip-sep{font-size:60px;font-weight:900;color:rgba(255,255,255,.5);align-self:center;margin-top:-20px;}
+.flip-label{font-size:12px;color:rgba(255,255,255,.4);font-weight:700;text-transform:uppercase;}
+.flip-encerrar{margin-top:20px;padding:12px 40px;background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.2);border-radius:8px;cursor:pointer;font-weight:700;}
+
+/* ═══════════ ADMIN PANEL ═══════════ */
+.adm-wrap{display:flex;flex-direction:column;height:calc(100% - 58px);gap:6px;overflow:hidden;}
+.adm-filtros{display:flex;align-items:center;gap:8px;background:#f8faff;border-radius:12px;padding:8px 12px;border:1px solid #edf2f7;flex-shrink:0;}
+.adm-filtros label{font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;}
+.adm-select{padding:5px 8px;border-radius:8px;border:1px solid #e2e8f0;background:white;color:#1e3f7a;font-size:11px;font-weight:600;outline:none;cursor:pointer;min-width:130px;}
+.adm-input{padding:5px 8px;border-radius:8px;border:1px solid #e2e8f0;background:white;color:#1e3f7a;font-size:11px;outline:none;width:110px;}
+.adm-btn{padding:6px 14px;border:none;border-radius:8px;background:linear-gradient(135deg,#2f5fb3,#1e3f7a);color:white;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.2s;}
+.adm-btn:hover{filter:brightness(1.1);}
+.adm-btn-pdf{padding:6px 14px;border:none;border-radius:8px;background:linear-gradient(135deg,#ef4444,#dc2626);color:white;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.2s;display:flex;align-items:center;gap:5px;}
+.adm-btn-pdf:hover{filter:brightness(1.1);}
+/* cards — 4 colunas harmônicas */
+.adm-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex-shrink:0;}
+.adm-card{background:white;border-radius:12px;padding:12px 14px;box-shadow:0 2px 8px rgba(30,63,122,.07);border:1px solid #edf2f7;display:flex;flex-direction:column;justify-content:center;gap:4px;}
+.adm-card-label{font-size:9px;font-weight:700;text-transform:uppercase;color:#94a3b8;letter-spacing:.5px;}
+.adm-card-val{font-size:26px;font-weight:800;color:#1e3f7a;line-height:1;}
+.adm-card-sub{font-size:9px;color:#cbd5e1;margin-top:1px;}
+/* layout */
+.adm-main{display:grid;grid-template-columns:200px 1fr;gap:8px;flex:1;min-height:0;overflow:hidden;}
+.adm-ranking{display:flex;flex-direction:column;gap:4px;overflow:hidden;}
+.adm-ranking-title{font-size:10px;font-weight:700;color:#1e3f7a;text-transform:uppercase;letter-spacing:.5px;padding:4px 0 6px;flex-shrink:0;}
+.adm-ranking-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:3px;}
+.adm-op{background:white;border-radius:10px;padding:7px 10px;box-shadow:0 2px 6px rgba(30,63,122,.06);border:1px solid #edf2f7;cursor:pointer;transition:.15s;}
+.adm-op:hover{border-color:#2f5fb3;transform:translateX(2px);}
+.adm-op.selecionado{border-color:#2f5fb3;background:linear-gradient(135deg,#eef3fb,#f8fbff);}
+.adm-op-nome{font-size:11px;font-weight:700;color:#1e3f7a;}
+.adm-op-stats{font-size:9px;color:#64748b;margin-top:1px;}
+.adm-op-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;}
+.adm-op-dot.ativo{background:#22c55e;}
+.adm-op-dot.inativo{background:#cbd5e1;}
+/* painel direito */
+.adm-right{display:flex;flex-direction:column;gap:0;min-height:0;overflow:hidden;}
+.adm-tabs{display:flex;gap:4px;flex-shrink:0;}
+.adm-tab{padding:7px 16px;border-radius:8px 8px 0 0;border:1px solid #edf2f7;border-bottom:none;background:#f8faff;color:#64748b;font-size:11px;font-weight:700;cursor:pointer;transition:.15s;}
+.adm-tab.ativa{background:white;color:#1e3f7a;border-color:#e2e8f0;}
+/* tabela COM scroll */
+.adm-tabela-wrap{flex:1;overflow-y:auto;border-radius:0 12px 12px 12px;background:white;box-shadow:0 3px 10px rgba(30,63,122,.07);border:1px solid #edf2f7;min-height:0;}
+.adm-tabela{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed;}
+.adm-tabela thead th{position:sticky;top:0;z-index:2;background:#f8faff;padding:8px 10px;font-size:9px;font-weight:700;color:#64748b;text-align:left;border-bottom:2px solid #e2e8f0;text-transform:uppercase;letter-spacing:.4px;word-break:break-word;}
+.adm-tabela tbody tr{border-bottom:1px solid #f1f5f9;transition:.12s;}
+.adm-tabela tbody tr:hover{background:#f8faff;}
+.adm-tabela td{padding:7px 10px;color:#475569;vertical-align:top;word-break:break-word;}
+.adm-badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:9px;font-weight:700;}
+.adm-badge-ok{background:#dcfce7;color:#16a34a;}
+.adm-badge-err{background:#fee2e2;color:#dc2626;}
+.adm-badge-pend{background:#fef3c7;color:#d97706;}
+.adm-vazio{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px;color:#94a3b8;padding:20px;}
+.adm-loading{display:flex;align-items:center;justify-content:center;height:100%;color:#64748b;font-size:13px;}
+</style>
+</head>
+<body>
+
+<div id="loginScreen">
+<div class="container">
+<div class="left">
+<div class="glass glass1"></div><div class="glass glass2"></div><div class="glass glass3"></div><div class="glass glass4"></div>
+<div class="title">OUVIDORIA / TELEFONE</div>
+</div>
+<div class="right">
+<div class="login-box">
+<div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+<div class="login-title">LOGIN</div>
+<div class="input"><input type="text" id="nome" placeholder="NOME.SOBRENOME" style="text-transform:uppercase;" oninput="this.value=this.value.replace(/[^a-zA-Z0-9\.]/g,'').toUpperCase()" onkeydown="if(event.key==='Enter')document.getElementById('pin').focus()"></div>
+<div class="input"><input type="password" id="pin" placeholder="PIN" maxlength="4" onkeydown="if(event.key==='Enter')login()"></div>
+<button class="btn" onclick="login()">ENTRAR</button>
+<div class="criar-user" onclick="abrirModalNovoUsuario()">Cadastrar Novo Usuario</div>
+</div>
+<div class="bottom-text">TIME OUVIDORIA / TELEFONE</div>
+</div>
+</div>
+</div>
+
+<div id="app">
+<div class="layout">
+<div class="sidebar">
+  <div class="logo">OUVIDORIA / TELEFONE</div>
+  <div class="menu">
+    <div class="menu-item active" onclick="setActive(this,'dashboard')"><i data-lucide="layout-dashboard"></i><span class="menu-text">Dashboard</span></div>
+    <div class="menu-item" onclick="setActive(this,'diferencas')"><i data-lucide="alert-circle"></i><span class="menu-text">Cadastrar Diferença</span></div>
+    <div class="menu-item" onclick="setActive(this,'ligacoes')"><i data-lucide="phone"></i><span class="menu-text">Ligações em Andamento</span></div>
+    <div class="menu-item" onclick="setActive(this,'minhasdiferencas')"><i data-lucide="file-text"></i><span class="menu-text">Minhas Diferenças</span></div>
+    <div class="menu-item" onclick="setActive(this,'telefone')"><i data-lucide="phone-call"></i><span class="menu-text">Telefone</span></div>
+    <div class="menu-item" onclick="setActive(this,'remissoes')"><i data-lucide="git-merge"></i><span class="menu-text">Remissões</span></div>
+    <div class="menu-item" onclick="setActive(this,'alarme')"><i data-lucide="alarm-clock"></i><span class="menu-text">Alarme</span></div>
+    <div class="menu-item" onclick="setActive(this,'transcricoes')"><i data-lucide="message-square"></i><span class="menu-text">Chat</span></div>
+    <div class="menu-item" onclick="setActive(this,'config')"><i data-lucide="settings"></i><span class="menu-text">Configurações</span></div>
+  </div>
+  <!-- Admin fixado no fundo do sidebar -->
+  <div id="menu-admin-item" class="menu-item" onclick="setActive(this,'admin')" style="display:none;margin-top:auto;border-top:1px solid rgba(255,255,255,.2);padding-top:10px;">
+    <i data-lucide="shield"></i><span class="menu-text" style="color:#facc15;font-weight:700;">Administrador</span>
+  </div>
+</div>
+<div class="main"><div id="conteudo" class="content"></div></div>
+</div>
+</div>
+
+<!-- Modal Novo Usuário -->
+<div id="modalNovoUsuario" class="modal-backdrop" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;">
+<div class="card" style="width:400px;padding:25px;border-top:4px solid #1e3f7a;">
+<h3 style="color:#1e3f7a;font-size:14px;margin-bottom:20px;text-align:center;font-weight:bold;">CADASTRAR NOVO COLABORADOR</h3>
+<div style="margin-bottom:15px;"><label style="font-size:10px;font-weight:bold;color:#64748b;">NOME.SOBRENOME:</label><input type="text" id="new_user_nome" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:5px;margin-top:5px;" oninput="this.value=this.value.replace(/[^a-zA-Z0-9\.]/g,'').toLowerCase()"></div>
+<div style="margin-bottom:15px;"><label style="font-size:10px;font-weight:bold;color:#64748b;">FUNCAO / SETOR:</label><select id="new_user_funcao" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:5px;margin-top:5px;"><option value="ADMIN">ADMIN</option><option value="TELEFONE">TELEFONE</option><option value="OUVIDORIA">OUVIDORIA</option></select></div>
+<div style="margin-bottom:15px;"><label style="font-size:10px;font-weight:bold;color:#64748b;">EQUIPE / TURNO:</label><select id="new_user_equipe" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:5px;margin-top:5px;"><option value="MANHA">MANHA</option><option value="TARDE">TARDE</option><option value="ADMIN">ADMIN</option></select></div>
+<div style="margin-bottom:20px;"><label style="font-size:10px;font-weight:bold;color:#64748b;">PIN DE ACESSO (4 DIGITOS):</label><input type="password" id="new_user_pin" maxlength="4" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:5px;margin-top:5px;text-align:center;letter-spacing:5px;font-size:16px;"></div>
+<div style="display:flex;gap:10px;"><button onclick="fecharModalNovoUsuario()" style="flex:1;padding:10px;background:#f1f5f9;border:none;border-radius:5px;color:#64748b;cursor:pointer;font-weight:bold;">CANCELAR</button><button onclick="processarCriarUsuario()" style="flex:2;padding:10px;background:#1e3f7a;border:none;border-radius:5px;color:white;cursor:pointer;font-weight:bold;">CADASTRAR</button></div>
+</div>
+<div id="modalRedefinirPin" class="modal-backdrop" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;">
+<div class="card" style="width:350px;padding:25px;border-top:4px solid #1e3f7a;text-align:center;">
+<h3 style="color:#1e3f7a;font-size:14px;margin-bottom:5px;font-weight:bold;">REDEFINIR PIN</h3>
+<p id="label_nome_pin" style="font-size:11px;color:#64748b;margin-bottom:20px;font-weight:bold;"></p>
+<div style="margin-bottom:20px;"><label style="font-size:10px;font-weight:bold;color:#64748b;display:block;margin-bottom:8px;">NOVO PIN (4 DIGITOS):</label><input type="password" id="input_novo_pin" maxlength="4" style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:5px;text-align:center;letter-spacing:8px;font-size:18px;font-weight:bold;color:#1e3f7a;"></div>
+<div style="display:flex;gap:10px;"><button onclick="fecharModalRedefinirPin()" style="flex:1;padding:10px;background:#f1f5f9;border:none;border-radius:5px;color:#64748b;cursor:pointer;font-weight:bold;font-size:11px;">CANCELAR</button><button onclick="processarRedefinirPin()" style="flex:2;padding:10px;background:#1e3f7a;border:none;border-radius:5px;color:white;cursor:pointer;font-weight:bold;font-size:11px;">ATUALIZAR PIN</button></div>
+</div>
+</div>
+</div>
+
+<!-- Modal Tentativa -->
+<div id="modalTentativa" class="modal-overlay" style="display:none;">
+<div class="modal-crm">
+<div class="modal-header"><div class="header-left-modal">&#128276; <span id="m_tentativa">Registrar Atendimento</span></div><span class="modal-close" onclick="fecharModalTentativa()">&#x2715;</span></div>
+<div class="modal-divider"></div>
+<div class="modal-body">
+<div><b>Nome:</b> <span id="m_nome"></span></div>
+<div><b>Telefone:</b> <span id="m_tel"></span></div>
+<div><b>Protocolo:</b> <span id="m_proto"></span></div>
+<div><b>Valor:</b> <span id="m_valor"></span></div>
+<div><b>Data:</b> <span id="m_data"></span></div>
+<div style="display:flex;align-items:center;gap:11px;margin-top:6px;">
+  <div style="display:flex;align-items:center;gap:8px;"><label style="color:#64748b;font-weight:600;font-size:11px;">Cenário:</label><select id="tipoAtendimento" onchange="gerarTextos()" style="border:1px solid #cbd5e1;border-radius:8px;padding:4px 8px;font-size:11px;color:#1e3f7a;"><option value="atendeu">Atendeu</option><option value="nota">Solicitou nota</option><option value="sem_sucesso">Sem sucesso</option></select></div>
+  <div id="div_avisou_conferente" style="display:none;align-items:center;gap:5px;font-size:11px;color:#1e3f7a;"><input type="checkbox" id="chkAvisou" style="width:14px;height:14px;"><label for="chkAvisou" style="cursor:pointer;">Avisar o Conferente</label></div>
+</div>
+<div class="bloco-textos" style="margin-top:10px;">
+<div class="box-texto"><label>&#x1F4C4; Texto ASGARD</label><textarea id="txtAsgard" readonly></textarea><button onclick="copiarTexto('txtAsgard')" class="btn-copy">Copiar</button></div>
+<div class="box-texto" style="margin-top:10px;"><label>&#x1F4AC; Texto Conferente</label><textarea id="txtConferente" readonly></textarea><button onclick="copiarTexto('txtConferente')" class="btn-copy">Copiar</button></div>
+</div>
+<div style="margin-top:10px;display:flex;align-items:center;gap:8px;font-size:12px;"><label style="color:#64748b;font-weight:600;">&#x23F1;&#xFE0F; Adiar:</label><select id="tempoAdiar" style="border:1px solid #cbd5e1;border-radius:8px;padding:5px 10px;font-size:12px;color:#1e3f7a;"><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hora</option><option value="120">2 horas</option></select></div>
+<div class="modal-actions" style="margin-top:15px;">
+<button class="btn-modal-blue" onclick="confirmarAtendeu()">&#x2714; Atendeu</button>
+<button class="btn-modal-blue" onclick="confirmarNaoAtendeu()">&#x2718; Nao atendeu</button>
+<button class="btn-modal-blue" onclick="adiarLigacao()">&#x23F1; Adiar</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Confirmação personalizada -->
+<div id="confirmacaoPersonalizada" class="modal-overlay" style="display:none;z-index:10001;">
+<div class="modal-crm" style="max-width:300px;text-align:center;padding:20px;">
+<div style="font-size:40px;margin-bottom:10px;">⚠️</div>
+<div style="font-weight:bold;margin-bottom:15px;color:#1e3f7a;">Você confirma que avisou o conferente?</div>
+<div style="display:flex;gap:10px;"><button onclick="fecharConfirmacaoPersonalizada()" style="flex:1;padding:10px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;">Cancelar</button><button id="btnConfirmarAviso" style="flex:1;padding:10px;border-radius:8px;border:none;background:#1e3f7a;color:white;font-weight:bold;cursor:pointer;">AVISEI</button></div>
+</div>
+</div>
+
+<script>
+var fila=[],indexFila=0,chatModo='geral',protocoloAtual=null;
+var _itemRegistry={},popupsFiredSet={};
+var intervalosAtivos=[],intervalContadores=null,intervalChat=null;
+var cacheLigacoes='',todasMinhasDiferencas=[];
+var dashboardData=null,dashboardMesAtual=new Date().getMonth(),dashboardAnoAtual=new Date().getFullYear();
+var graficoLinhaDashboard=null,timeoutMotor=null,usuarioParaRedefinirPin='';
+var adminState={tipo:'diferencas',usuario:'todos',dataInicio:'',dataFim:'',dados:null,carregando:false};
+
+window.onload=function(){if(typeof lucide!=='undefined')lucide.createIcons();};
+
+function formatarUsuario(v){return v.toLowerCase().replace(/\s+/g,'').replace(/[^a-z.]/g,'').replace(/\.{2,}/g,'.').replace(/^\./,'').replace(/\.$/,'');}
+
+function login(){
+  var nome=formatarUsuario(document.getElementById('nome').value);
+  var pin=document.getElementById('pin').value;
+  if(!/^[a-z]+\.[a-z]+$/.test(nome)){alert('Use: nome.sobrenome');return;}
+  if(!pin||pin.length<4){alert('PIN invalido.');return;}
+  var btn=document.querySelector('#loginScreen .btn');
+  if(btn){btn.innerText='Entrando...';btn.disabled=true;}
+  google.script.run
+    .withSuccessHandler(function(res){
+      if(btn){btn.innerText='ENTRAR';btn.disabled=false;}
+      if(res.erro){alert(res.erro);return;}
+      window.usuarioLogado=res;
+      document.getElementById('loginScreen').style.display='none';
+      document.getElementById('app').style.display='block';
+      if(res.perfil==='ADMIN'||res.funcao==='ADMIN'||res.nome==='admin.admin'){
+        var am=document.getElementById('menu-admin-item');if(am)am.style.display='flex';
+      }
+      setActive(document.querySelector('.menu-item'),'dashboard');
+    })
+    .withFailureHandler(function(err){if(btn){btn.innerText='ENTRAR';btn.disabled=false;}alert('Erro: '+err.message);})
+    .loginUsuario(nome,pin);
+}
+
+function limparIntervalos(){
+  intervalosAtivos.forEach(function(i){clearInterval(i);});intervalosAtivos=[];
+  if(intervalChat){clearInterval(intervalChat);intervalChat=null;}
+  if(intervalContadores){clearInterval(intervalContadores);intervalContadores=null;}
+}
+
+function iniciarRelogioGlobal(){
+  function atualizar(){var el=document.getElementById('dataHora');if(el)el.innerText=new Date().toLocaleString('pt-BR');}
+  atualizar();var i=setInterval(atualizar,1000);intervalosAtivos.push(i);
+}
+
+function iniciarChatLoop(){
+  if(intervalChat)clearInterval(intervalChat);
+  intervalChat=setInterval(function(){if(document.getElementById('chatArea'))atualizarChatTempoReal();},4000);
+}
+
+function setActive(el,tela){
+  document.querySelectorAll('.menu-item').forEach(function(e){e.classList.remove('active');});
+  if(el)el.classList.add('active');
+  trocarTela(tela);
+}
+
+function _hdr(titulo){
+  var n=window.usuarioLogado.nome,f=window.usuarioLogado.funcao;
+  return '<div class="header-premium"><div class="header-left">'+titulo+'</div><div class="header-right"><div class="user-info-premium"><strong>'+n+'</strong>  -  '+f+'</div><div class="user-date" id="dataHora"></div></div></div>';
+}
+
+function trocarTela(tela){
+  if(!window.usuarioLogado)return;
+  limparIntervalos();
+  var c=document.getElementById('conteudo');
+  if(c){c.style.overflowY='';c.style.padding=tela==='transcricoes'?'0':'16px 18px';}
+  var html='';
+  if(tela==='dashboard')html=_hdr('Dashboard')+_tlDashboard();
+  else if(tela==='ligacoes')html=_hdr('Ligações em Andamento')+'<div style="overflow-y:auto;flex:1;margin-top:8px;"><div id="areaCards"></div></div>';
+  else if(tela==='diferencas')html=_hdr('Cadastrar Diferença')+_tlDiferencas();
+  else if(tela==='minhasdiferencas')html=_hdr('Minhas Diferenças')+_tlMinhas();
+  else if(tela==='transcricoes')html=_tlChat();
+  else if(tela==='config')html=_hdr('Configurações')+_tlConfig();
+  else if(tela==='alarme')html=_hdr('Alarme')+_tlAlarme();
+  else if(tela==='telefone')html=_hdr('Telefone - Atendimentos')+_tlTelefone();
+  else if(tela==='remissoes')html=_hdr('Remissão de Matrícula Mãe')+_tlRemissoes();
+  else if(tela==='admin')html=_hdr('⛲ Painel do Administrador')+_tlAdmin();
+  else html='<h2>Em desenvolvimento...</h2>';
+  c.innerHTML=html;
+  if(window.lucide)lucide.createIcons();
+  iniciarRelogioGlobal();
+  if(tela==='diferencas'){carregarFilaReal();setTimeout(renderPreviewCard,50);}
+  if(tela==='transcricoes'){carregarListaDif();abrirChatGeral();iniciarChatLoop();}
+  if(tela==='ligacoes'){cacheLigacoes='';carregarLigacoes();iniciarLoopLigacoes();}
+  if(tela==='config'){setTimeout(carregarUsuarios,100);}
+  if(tela==='minhasdiferencas'){setTimeout(renderMinhasDiferencas,50);}
+  if(tela==='dashboard'){setTimeout(inicializarDashboard,80);}
+  if(tela==='alarme'){setTimeout(iniciarTelaAlarme,100);}
+  if(tela==='telefone'){setTimeout(iniciarTelefone,80);}
+  if(tela==='remissoes'){setTimeout(iniciarRemissoes,80);}
+  if(tela==='admin'){setTimeout(iniciarAdmin,80);}
+}
+
+/* ─── TELAS ─── */
+function _tlDashboard(){
+  return '<div class="dashboard-wrap"><div class="dashboard-main"><div class="dashboard-left"><div class="dashboard-top"><div class="kpi-card kpi-lg"><div class="kpi-label">Hoje</div><div class="kpi-value" id="kpiHoje">-</div></div><div class="kpi-card kpi-lg"><div class="kpi-label">Mês</div><div class="kpi-value" id="kpiMes">-</div></div><div class="kpi-card kpi-sm sucesso"><div class="kpi-label">Com sucesso</div><div class="kpi-value" id="kpiSucesso">-</div></div><div class="kpi-card kpi-sm semsucesso"><div class="kpi-label">Sem sucesso</div><div class="kpi-value" id="kpiSemSucesso">-</div></div><div class="kpi-card kpi-sm nota"><div class="kpi-label">Nota</div><div class="kpi-value" id="kpiNota">-</div></div></div><div class="dashboard-card calendario-card" style="flex:1;display:flex;flex-direction:column;"><div class="calendar-header"><button class="calendar-nav" onclick="mudarMesDashboard(-1)">‹</button><div class="calendar-title" id="dashboardMesTitulo">-</div><button class="calendar-nav" onclick="mudarMesDashboard(1)">›</button></div><div class="calendar-weekdays"><div>DOM</div><div>SEG</div><div>TER</div><div>QUA</div><div>QUI</div><div>SEX</div><div>SAB</div></div><div id="dashboardCalendario" class="calendar-grid"></div></div></div><div class="dashboard-right"><div class="dashboard-card velocimetro-card"><div class="dashboard-card-title">Avisos ao conferente</div><div class="gauge-svg-wrap"><div id="gauge-svg-area"></div><div class="gauge-svg-val" id="gaugePercent">0%</div><div class="gauge-svg-sub">Avisos ao conferente</div></div></div><div class="dashboard-card grafico-card"><div class="dashboard-card-title">Ligações no mês</div><div style="position:relative;flex:1;min-height:60px;"><canvas id="graficoLinhaDashboard" style="width:100%;height:100%;"></canvas></div></div><div class="dashboard-card resumo-card"><div class="dashboard-card-title">Resumo rápido</div><div class="resumo-item"><span>Registradas hoje</span><strong id="resumoHoje">-</strong></div><div class="resumo-item"><span>Registradas no mês</span><strong id="resumoMes">-</strong></div><div class="resumo-item"><span>% aviso conferente</span><strong id="resumoAviso">-%</strong></div></div></div></div></div><div id="modalDashboardDia" class="modal-bg" style="display:none;"><div class="modal-box modal-dashboard-dia"><div class="modal-dashboard-header"><h3 id="modalDashboardData">Detalhes do dia</h3><button class="modal-close-x" onclick="fecharModalDashboardDia()">×</button></div><div class="modal-dashboard-total" id="modalDashboardTotal"></div><div id="modalDashboardLista" class="modal-dashboard-lista"></div><div class="modal-dashboard-footer"><button class="btn-cancelar" onclick="fecharModalDashboardDia()">Fechar</button></div></div></div>';
+}
+
+function _tlDiferencas(){
+  return `<div class="diff-main-grid"><div class="diff-left-col"><div class="card fila-destaque-novo"><div class="fila-topo"><div class="equipe-select"><span>Equipe:</span><select id="equipe" onchange="carregarFilaReal()"><option value="">Selecionar</option><option value="Manhã">Manhã</option><option value="Tarde">Tarde</option></select></div><div class="fila-label-topo">PRÓXIMO DA FILA</div></div><div class="fila-conteudo"><div class="fila-esquerda"><div class="avatar-fake"></div><div class="nome-novo" id="nomeFila">Selecione a equipe</div></div><div class="fila-botoes-novo"><button class="btn-atribuir" onclick="atribuir()">Atribuir</button><button class="btn-ausente" onclick="pular()">Ausente</button></div></div></div><div class="card cadastro-card"><h3>Cadastrar Diferença</h3><div class="cadastro-grid"><div class="field-wrap"><label>Nome</label><input id="nomeCliente" type="text" placeholder="Nome do Cliente" oninput="this.value=this.value.toUpperCase();atualizarMensagem()"></div><div class="field-wrap"><label>Telefone</label><input id="telefone" type="text" placeholder="(62) 9 9999-9999" oninput="formatarTelefone(this)"></div><div class="field-wrap"><label>Protocolo</label><input id="protocolo" type="text" placeholder="000.000.000" oninput="fmtTelProto(this)"></div><div class="field-wrap"><label>Valor</label><input id="valor" type="text" placeholder="R$ 0,00" oninput="formatarValor(this)"></div></div><div class="field-wrap field-full"><label>Conferente</label><input id="conferente" type="text" placeholder="Nome do Conferente" oninput="this.value=this.value.toUpperCase();atualizarMensagem()"></div></div><div class="cadastro-final-row esquerda"><button class="btn-cadastrar-final" onclick="salvar()">Cadastrar Diferença</button></div></div><div class="diff-right-col"><div class="card preview-premium"><h3>Preview da ligação</h3><div id="previewCard"></div></div><div class="card mensagem-premium"><div class="mensagem-header"><h3>Mensagem</h3><div style="display:flex;gap:6px;"><button class="copiar" onclick="copiarMensagem()">Copiar</button><button class="danger" onclick="apagarMensagem()">Apagar</button></div></div><textarea id="mensagem"></textarea></div></div></div>`;
+}
+function _tlMinhas(){return`<div style="margin:10px 0;"><input id="buscaDif" placeholder="🔍 Pesquisar nome, protocolo..." oninput="filtrarMinhasDiferencas(this.value)" style="width:100%;padding:10px;border-radius:12px;border:none;background:#f1f5f9;outline:none;font-size:13px;"></div><div style="overflow-y:auto;flex:1;"><div id="areaMinhasDif" style="display:flex;justify-content:center;align-items:center;min-height:200px;"></div></div>`;}
+function _tlChat(){var n=window.usuarioLogado.nome,f=window.usuarioLogado.funcao;return`<div class="header-premium" style="margin-bottom:0;border-radius:0;padding:20px 20px 0 25px;"><div class="header-left">Avisos e Comunicação</div><div class="header-right"><div class="user-info-premium"><strong>${n}</strong> - ${f}</div><div class="user-date" id="dataHora"></div></div></div><div style="display:flex;height:calc(100vh - 85px);background:white;"><div style="width:240px;background:#f8faff;border-right:1px solid #e2e8f0;display:flex;flex-direction:column;padding:10px 10px 10px 18px;"><div id="chatGeralItem" class="chat-item active-chat" onclick="abrirChatGeral()" style="cursor:pointer;padding:10px;background:#eef4ff;border-radius:8px;font-weight:bold;color:#1e3f7a;display:flex;align-items:center;gap:5px;font-size:13px;"><i data-lucide="users" style="width:16px;"></i> Geral</div><div style="margin:15px 0 5px 5px;font-size:10px;color:#a0aec0;font-weight:bold;text-transform:uppercase;">Protocolos</div><div id="listaDif" style="flex:1;overflow-y:auto;font-size:12px;"><div style="font-size:11px;color:#94a3b8;padding:8px;">Carregando...</div></div></div><div style="flex:1;display:flex;flex-direction:column;background:white;"><div style="padding:15px 20px;border-bottom:1px solid #eee;"><h3 id="chatTitulo" style="margin:0;color:#1e3f7a;font-size:16px;">Chat Geral</h3></div><div id="chatArea" style="flex:1;overflow-y:auto;background:#fff;padding:20px;display:flex;flex-direction:column;gap:10px;"></div><div id="digitandoStatus" style="font-size:10px;color:gray;height:15px;margin-left:20px;"></div><div style="padding:15px 20px;border-top:1px solid #eee;display:flex;gap:10px;align-items:center;"><input id="chatInput" style="flex:1;border:1px solid #e2e8f0;background:#f8f9fa;padding:12px;border-radius:25px;outline:none;font-size:14px;" placeholder="Escreva sua mensagem..." onkeydown="if(event.key==='Enter')enviarChat()"><button onclick="enviarChat()" style="background:#2f5fb3;color:white;border:none;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;"><i data-lucide="send"></i></button></div></div></div>`;}
+function _tlConfig(){return`<div class="diff-main-grid" style="grid-template-columns:280px 1fr;gap:20px;margin-top:10px;"><div class="diff-left-col"><div class="card" style="padding:15px;border-top:3px solid #1e3f7a;"><span style="font-size:11px;margin-bottom:12px;font-weight:bold;color:#1e3f7a;display:block;text-align:center;">1. TEMA</span><div style="display:flex;gap:15px;justify-content:center;"><div onclick="mudarCor('#1e3f7a')" style="width:25px;height:25px;border-radius:50%;background:#1e3f7a;cursor:pointer;border:2px solid white;box-shadow:0 0 5px rgba(0,0,0,0.2);"></div><div onclick="mudarCor('#d63384')" style="width:25px;height:25px;border-radius:50%;background:#d63384;cursor:pointer;border:2px solid white;box-shadow:0 0 5px rgba(0,0,0,0.2);"></div><div onclick="mudarCor('#334155')" style="width:25px;height:25px;border-radius:50%;background:#334155;cursor:pointer;border:2px solid white;box-shadow:0 0 5px rgba(0,0,0,0.2);"></div></div></div><div class="card" style="padding:15px;border-top:3px solid #1e3f7a;"><span style="font-size:11px;margin-bottom:12px;font-weight:bold;color:#1e3f7a;display:block;text-align:center;">2. PARÂMETROS</span><div style="margin-bottom:10px;"><label style="font-size:9px;color:#64748b;font-weight:bold;">INTERVALO:</label><select id="cfg_intervalo" style="width:100%;padding:6px;border-radius:5px;border:1px solid #cbd5e1;font-size:11px;color:#1e3f7a;margin-top:4px;"><option value="1">1 MINUTO</option><option value="30" selected>30 MINUTOS</option><option value="60">60 MINUTOS</option></select></div><div><label style="font-size:9px;color:#64748b;font-weight:bold;">TENTATIVAS:</label><select id="cfg_max_tentativas" style="width:100%;padding:6px;border-radius:5px;border:1px solid #cbd5e1;font-size:11px;color:#1e3f7a;margin-top:4px;"><option value="3" selected>3 TENTATIVAS</option><option value="5">5 TENTATIVAS</option></select></div></div><div class="card" style="padding:15px;border-top:3px solid #1e3f7a;"><span style="font-size:11px;margin-bottom:12px;display:block;text-align:center;font-weight:bold;color:#1e3f7a;">3. NOTIFICAÇÕES</span><div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #f1f5f9;"><span style="font-size:10px;color:#1e3f7a;font-weight:700;">ALARME SONORO</span><label class="switch"><input type="checkbox" id="cfg_alarme_toggle" checked><span class="slider"></span></label></div><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0 5px 0;"><span style="font-size:10px;color:#1e3f7a;font-weight:700;">EXIBIR POP-UP?</span><label class="switch"><input type="checkbox" id="cfg_popup_toggle" checked><span class="slider"></span></label></div></div><button class="btn-cadastrar-final" onclick="salvarConfiguracoesGeraisUI()" style="width:100%;margin-top:20px;height:45px;">SALVAR AJUSTES</button></div><div class="diff-right-col"><div class="card" style="height:100%;padding:0;overflow:hidden;display:flex;flex-direction:column;"><div style="padding:10px;border-bottom:1px solid #edf2f7;display:flex;justify-content:center;background:#f8faff;"><button class="btn-atribuir" style="width:auto;padding:8px 30px;font-size:11px;" onclick="abrirModalNovoUsuario()">+ CRIAR NOVO USUÁRIO</button></div><div style="flex:1;overflow-y:auto;padding:0 15px;"><table style="width:100%;border-collapse:collapse;"><thead><tr style="border-bottom:2px solid #1e3f7a;"><th style="padding:15px;text-align:center;font-size:11px;color:#1e3f7a;">NOME</th><th style="padding:15px;text-align:center;font-size:11px;color:#1e3f7a;">FUNÇÃO</th><th style="padding:15px;text-align:center;font-size:11px;color:#1e3f7a;">EQUIPE</th><th style="padding:15px;text-align:center;font-size:11px;color:#1e3f7a;">SITUAÇÃO</th><th style="padding:15px;text-align:center;font-size:11px;color:#1e3f7a;">PIN</th><th style="padding:15px;text-align:center;font-size:11px;color:#1e3f7a;">AÇÕES</th></tr></thead><tbody id="listaUsuarios"></tbody></table></div></div></div></div>`;}
+function _tlAlarme(){return`<div style="max-width:740px;margin:0 auto;padding-top:8px;"><div class="alarm-grid"><div class="alarm-card"><div class="alarm-title">1ª Pausa</div><div class="alarm-dur">Duração: 10 minutos</div><div class="alarm-time-wrap"><span class="alarm-time-label">Horário:</span><input type="time" id="alarm_h1" class="alarm-time-input" onchange="alarmAutoSalvar()"></div><span class="alarm-status aguardando" id="alarm_s1">Aguardando</span></div><div class="alarm-card"><div class="alarm-title">2ª Pausa</div><div class="alarm-dur">Duração: 20 minutos</div><div class="alarm-time-wrap"><span class="alarm-time-label">Horário:</span><input type="time" id="alarm_h2" class="alarm-time-input" onchange="alarmAutoSalvar()"></div><span class="alarm-status aguardando" id="alarm_s2">Aguardando</span></div><div class="alarm-card"><div class="alarm-title">3ª Pausa</div><div class="alarm-dur">Duração: 10 minutos</div><div class="alarm-time-wrap"><span class="alarm-time-label">Horário:</span><input type="time" id="alarm_h3" class="alarm-time-input" onchange="alarmAutoSalvar()"></div><span class="alarm-status aguardando" id="alarm_s3">Aguardando</span></div></div><button class="alarm-save-btn" onclick="alarmSalvar()">💾 Salvar Horários das Pausas</button><div style="margin-top:8px;text-align:center;font-size:10px;color:#94a3b8;">Alarme individual, preencha conforme suas pausas</div></div><div id="alarm-popup" class="alarm-popup-overlay"><div class="alarm-popup-user" id="alarm-popup-user"></div><div class="alarm-popup-title" id="alarm-popup-title">PAUSA 10</div><div class="alarm-popup-sub" id="alarm-popup-sub"></div><div class="alarm-popup-btns"><button class="alarm-popup-btn-init" onclick="alarmIniciar()">INICIAR</button><button class="alarm-popup-btn-adiar" onclick="alarmAdiar()">ADIAR 5 min</button></div></div><div id="flip-overlay" class="flip-overlay"><div class="flip-titulo" id="flip-titulo">PAUSA</div><div style="display:flex;flex-direction:row;align-items:center;justify-content:center;gap:18px;"><div style="display:flex;flex-direction:column;align-items:center;"><div style="display:flex;flex-direction:row;gap:6px;"><div class="flip-digit" id="fd-m1">0</div><div class="flip-digit" id="fd-m2">0</div></div><div class="flip-label">MIN</div></div><div class="flip-sep" style="display:flex;align-items:center;margin-bottom:28px;">:</div><div style="display:flex;flex-direction:column;align-items:center;"><div style="display:flex;flex-direction:row;gap:6px;"><div class="flip-digit" id="fd-s1">0</div><div class="flip-digit" id="fd-s2">0</div></div><div class="flip-label">SEG</div></div></div><div id="flip-atraso"></div><button class="flip-encerrar" onclick="alarmEncerrar()">Encerrar Pausa</button></div>`;}
+
+/* ─── ADMIN ─── */
+function _tlAdmin(){
+  var hoje=new Date().toISOString().split('T')[0];
+  return '<div class="adm-wrap">'
+  +'<div class="adm-filtros">'
+  +'<label>Usuário</label><select id="adm_usuario" class="adm-select" onchange="adminAplicarFiltro()"><option value="todos">Todos</option></select>'
+  +'<label>De</label><input type="date" id="adm_di" class="adm-input" value="'+hoje+'">'
+  +'<label>Até</label><input type="date" id="adm_df" class="adm-input" value="'+hoje+'">'
+  +'<button class="adm-btn" onclick="adminBuscar()">&#128269; Buscar</button>'
+  +'<button class="adm-btn" style="background:linear-gradient(135deg,#64748b,#475569);" onclick="adminHoje()">Hoje</button>'
+  +'<button class="adm-btn" style="background:linear-gradient(135deg,#7c3aed,#5b21b6);" onclick="adminSemana()">7 dias</button>'
+  +'<button class="adm-btn" style="background:linear-gradient(135deg,#0891b2,#0e7490);" onclick="adminMes()">Mês</button>'
+  +'<div style="flex:1;"></div>'
+  +'<button class="adm-btn-pdf" onclick="adminGerarPDF()">&#128196; Gerar PDF</button>'
+  +'</div>'
+  /* 4 cards harmônicos — sem "Ativos Hoje" */
+  +'<div class="adm-cards">'
+  +'<div class="adm-card"><div class="adm-card-label">Diferenças</div><div class="adm-card-val" id="adm_k_dif">-</div><div class="adm-card-sub">no período</div></div>'
+  +'<div class="adm-card"><div class="adm-card-label">Telefone</div><div class="adm-card-val" id="adm_k_tel">-</div><div class="adm-card-sub">atendimentos</div></div>'
+  +'<div class="adm-card"><div class="adm-card-label">Remissões Mãe</div><div class="adm-card-val" id="adm_k_mae" style="color:#7c3aed;">-</div><div class="adm-card-sub">matrículas mãe</div></div>'
+  +'<div class="adm-card"><div class="adm-card-label">% Sucesso</div><div class="adm-card-val" id="adm_k_suc" style="color:#16a34a;">-</div><div class="adm-card-sub">diferenças</div></div>'
+  +'</div>'
+  +'<div class="adm-main">'
+  +'<div class="adm-ranking"><div class="adm-ranking-title">&#127942; Ranking de Operadores</div><div class="adm-ranking-list" id="adm_ranking"><div class="adm-loading">Carregando...</div></div></div>'
+  +'<div class="adm-right">'
+  +'<div class="adm-tabs">'
+  +'<div class="adm-tab ativa" id="adm_tab_dif" onclick="adminMudarTipo(\'diferencas\')">&#128222; Diferenças</div>'
+  +'<div class="adm-tab" id="adm_tab_tel" onclick="adminMudarTipo(\'telefone\')">&#128241; Telefone</div>'
+  +'<div class="adm-tab" id="adm_tab_rem" onclick="adminMudarTipo(\'remissoes\')">&#128196; Remissões</div>'
+  +'</div>'
+  +'<div class="adm-tabela-wrap"><div id="adm_corpo" class="adm-loading">Clique em Buscar para carregar os dados.</div></div>'
+  +'</div>'
+  +'</div>'
+  +'</div>';
+}
+
+function iniciarAdmin(){
+  var c=document.getElementById('conteudo');if(c)c.style.overflowY='hidden';
+  adminState.tipo='diferencas';adminState.dados=null;
+  var hoje=new Date().toISOString().split('T')[0];
+  var di=document.getElementById('adm_di'),df=document.getElementById('adm_df');
+  if(di)di.value=hoje;if(df)df.value=hoje;
+  adminBuscar();
+}
+function adminHoje(){var h=new Date().toISOString().split('T')[0];var di=document.getElementById('adm_di'),df=document.getElementById('adm_df');if(di)di.value=h;if(df)df.value=h;adminBuscar();}
+function adminSemana(){var df=new Date(),di=new Date();di.setDate(di.getDate()-6);var fmt=function(d){return d.toISOString().split('T')[0];};var edi=document.getElementById('adm_di'),edf=document.getElementById('adm_df');if(edi)edi.value=fmt(di);if(edf)edf.value=fmt(df);adminBuscar();}
+function adminMes(){var now=new Date();var di=new Date(now.getFullYear(),now.getMonth(),1);var df=new Date(now.getFullYear(),now.getMonth()+1,0);var fmt=function(d){return d.toISOString().split('T')[0];};var edi=document.getElementById('adm_di'),edf=document.getElementById('adm_df');if(edi)edi.value=fmt(di);if(edf)edf.value=fmt(df);adminBuscar();}
+function adminAplicarFiltro(){adminState.usuario=(document.getElementById('adm_usuario')||{}).value||'todos';}
+
+function adminMudarTipo(tipo){
+  adminState.tipo=tipo;adminState.dados=null;
+  ['dif','tel','rem'].forEach(function(t){var el=document.getElementById('adm_tab_'+t);if(el)el.className='adm-tab';});
+  var mapa={diferencas:'dif',telefone:'tel',remissoes:'rem'};
+  var ativo=document.getElementById('adm_tab_'+mapa[tipo]);if(ativo)ativo.className='adm-tab ativa';
+  adminBuscar();
+}
+
+function adminBuscar(){
+  if(adminState.carregando)return;
+  adminState.carregando=true;
+  adminState.usuario=(document.getElementById('adm_usuario')||{}).value||'todos';
+  adminState.dataInicio=(document.getElementById('adm_di')||{}).value||'';
+  adminState.dataFim=(document.getElementById('adm_df')||{}).value||'';
+  var corpo=document.getElementById('adm_corpo');
+  if(corpo)corpo.innerHTML='<div class="adm-loading">Buscando dados... aguarde</div>';
+  var params={tipo:adminState.tipo,usuario:adminState.usuario,dataInicio:adminState.dataInicio,dataFim:adminState.dataFim};
+  var done=0,dadosTabela=null,dadosResumo=null;
+  function tentar(){done++;if(done<2)return;adminState.carregando=false;if(dadosTabela)adminState.dados=dadosTabela;adminAtualizarCards(dadosResumo);if(dadosTabela)adminRenderTabela(dadosTabela);if(dadosResumo)adminRenderRanking(dadosResumo);}
+  google.script.run.withSuccessHandler(function(d){dadosTabela=d;tentar();}).withFailureHandler(function(e){showToast('Erro: '+e.message);adminState.carregando=false;}).buscarDadosAdmin(params);
+  google.script.run.withSuccessHandler(function(d){dadosResumo=d;tentar();}).withFailureHandler(function(){dadosResumo={operadores:[]};tentar();}).buscarAdminResumo({usuario:adminState.usuario,dataInicio:adminState.dataInicio,dataFim:adminState.dataFim});
+}
+
+function adminAtualizarCards(resumo){
+  if(!resumo||!resumo.operadores)return;
+  var selecionado=(adminState.usuario||'todos').toLowerCase();
+  var ops=selecionado==='todos'?resumo.operadores:resumo.operadores.filter(function(o){return o.nome.toLowerCase()===selecionado;});
+  var totalDif=0,totalTel=0,totalSuc=0;
+  ops.forEach(function(o){totalDif+=(o.diferencas||0);totalTel+=(o.telefone||0);totalSuc+=(o.sucesso||0);});
+  var ed=document.getElementById('adm_k_dif');if(ed)ed.innerText=totalDif;
+  var et=document.getElementById('adm_k_tel');if(et)et.innerText=totalTel;
+  var em=document.getElementById('adm_k_mae');if(em)em.innerText=resumo.totalMaes||0;
+  var pct=totalDif>0?Math.round((totalSuc/totalDif)*100):0;
+  var es=document.getElementById('adm_k_suc');if(es)es.innerText=pct+'%';
+}
+
+function adminRenderRanking(resumo){
+  var el=document.getElementById('adm_ranking');if(!el)return;
+  if(!resumo||!resumo.operadores||!resumo.operadores.length){el.innerHTML='<div class="adm-vazio"><div>Sem dados</div></div>';return;}
+  var selecionado=adminState.usuario;
+  el.innerHTML=resumo.operadores.map(function(o,i){
+    var sel=(selecionado===o.nome||selecionado===o.nome.toLowerCase())?'selecionado':'';
+    var medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':'';
+    return '<div class="adm-op '+sel+'" onclick="adminSelecionarOp(\''+o.nome+'\')"><div class="adm-op-nome"><span class="adm-op-dot ativo"></span>'+medal+' '+o.nome+'</div><div class="adm-op-stats">✉ '+(o.diferencas||0)+' &nbsp;📱 '+(o.telefone||0)+' &nbsp;📄 '+(o.remissoes||0)+'</div></div>';
+  }).join('');
+  var sel=document.getElementById('adm_usuario');
+  if(sel){var atual=sel.value;sel.innerHTML='<option value="todos">Todos</option>';resumo.operadores.forEach(function(o){var opt=document.createElement('option');opt.value=o.nome;opt.text=o.nome;if(o.nome===atual)opt.selected=true;sel.appendChild(opt);});sel.value=atual;}
+}
+
+function adminSelecionarOp(nome){
+  adminState.usuario=nome;var sel=document.getElementById('adm_usuario');if(sel)sel.value=nome;
+  document.querySelectorAll('.adm-op').forEach(function(el){el.classList.remove('selecionado');});
+  document.querySelectorAll('.adm-op').forEach(function(el){if(el.querySelector('.adm-op-nome')&&el.querySelector('.adm-op-nome').innerText.includes(nome.split('.')[0]))el.classList.add('selecionado');});
+  adminBuscar();
+}
+
+function adminRenderTabela(dados){
+  var corpo=document.getElementById('adm_corpo');if(!corpo)return;
+  if(!dados||!dados.registros||!dados.registros.length){corpo.innerHTML='<div class="adm-vazio"><div style="font-size:32px;">📋</div><div>Nenhum registro encontrado</div><div style="font-size:11px;">Ajuste os filtros e clique em Buscar</div></div>';return;}
+  var tipo=adminState.tipo;
+  var html='<table class="adm-tabela"><thead><tr>';
+  if(tipo==='diferencas'){html+='<th style="width:11%">Data</th><th style="width:11%">Responsável</th><th style="width:11%">Protocolo</th><th style="width:14%">Nome</th><th style="width:11%">Telefone</th><th style="width:9%">Valor</th><th style="width:11%">Tentativa 1</th><th style="width:11%">Tentativa 2</th><th style="width:11%">Tentativa 3</th>';}
+  else if(tipo==='telefone'){html+='<th style="width:14%">Responsável</th><th style="width:14%">Data/Hora</th><th style="width:17%">Nome</th><th style="width:13%">Telefone</th><th style="width:13%">Protocolo</th><th style="width:29%">Motivo</th>';}
+  else if(tipo==='remissoes'){html+='<th style="width:18%">Matrícula</th><th style="width:14%">Tipo</th><th style="width:16%">Consta Averbação?</th><th style="width:14%">Responsável</th><th style="width:14%">Mês/Ano</th><th style="width:24%">Nº PI</th>';}
+  html+='</tr></thead><tbody>';
+  dados.registros.forEach(function(r){
+    if(!r)return;
+    if(tipo==='remissoes'&&(!r.matricula||r.matricula==='-'))return;
+    html+='<tr>';
+    if(tipo==='diferencas'){html+='<td>'+(r.data||'')+'</td><td><b>'+(r.responsavel||'')+'</b></td><td>'+(r.protocolo||'')+'</td><td>'+(r.nome||'')+'</td><td>'+(r.telefone||'')+'</td><td>'+(r.valor||'')+'</td><td>'+(r.tent1||'')+'</td><td>'+(r.tent2||'')+'</td><td>'+(r.tent3||'')+'</td>';}
+    else if(tipo==='telefone'){html+='<td><b>'+(r.operador||'')+'</b></td><td>'+(r.dataHora||'')+'</td><td>'+(r.nome||'')+'</td><td>'+(r.telefone||'')+'</td><td>'+(r.protocolo||'')+'</td><td>'+(r.motivo||'')+'</td>';}
+    else if(tipo==='remissoes'){var st=r.status||'';var b=st.toUpperCase().includes('CONCLU')?'adm-badge-ok':st.toUpperCase().includes('CANCEL')?'adm-badge-err':'adm-badge-pend';html+='<td><b>'+(r.matricula||'')+'</b></td><td>'+(r.tipo||'')+'</td><td>'+(r.consta||'')+'</td><td>'+(r.responsavel||'')+'</td><td>'+(r.mesAno||'')+'</td><td>'+(r.pi||'')+'</td>';}
+    html+='</tr>';
+  });
+  html+='</tbody></table>';
+  corpo.innerHTML=html;
+}
+
+function adminGerarPDF(){
+  var usuario=adminState.usuario||'todos';
+  var di=(document.getElementById('adm_di')||{}).value||'';
+  var df=(document.getElementById('adm_df')||{}).value||'';
+  showToast('Gerando relatório PDF...');
+  google.script.run
+  .withSuccessHandler(function(dados){
+    var win=window.open('','_blank','width=900,height=700');
+    if(!win){showToast('Permita popups para gerar o PDF');return;}
+    var nomeExib=usuario==='todos'?'Equipe Completa':usuario;
+    var periodo=di===df?di:(di+' a '+df);
+    var difArr=(dados.diferencas||[]);
+    var telArr=(dados.telefone||[]);
+    var remArr=(dados.remissoes||[]).filter(function(r){return r&&r.matricula&&r.matricula!=='-';});
+    var maesArr=remArr.filter(function(r){return r.tipo==='Matrícula Mãe';});
+    var pisUnicos=[];maesArr.forEach(function(r){if(r.pi&&pisUnicos.indexOf(r.pi)<0)pisUnicos.push(r.pi);});
+    var sucesso=difArr.filter(function(r){return (r.status||'').includes('SUCESSO')&&!(r.status||'').includes('SEM');}).length;
+    var pct=difArr.length>0?Math.round((sucesso/difArr.length)*100):0;
+    var css='body{font-family:Arial,sans-serif;font-size:11px;color:#1e293b;margin:0;padding:20px;}h1{font-size:18px;color:#1e3f7a;margin:0;}h2{font-size:13px;color:#1e3f7a;margin:20px 0 6px;border-bottom:2px solid #1e3f7a;padding-bottom:4px;}.header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1e3f7a;padding-bottom:12px;margin-bottom:16px;}.sub{color:#64748b;font-size:11px;margin-top:2px;}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px;}.card{background:#f8faff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;text-align:center;}.card-val{font-size:22px;font-weight:900;color:#1e3f7a;}.card-lbl{font-size:9px;color:#94a3b8;text-transform:uppercase;letter-spacing:.4px;margin-top:2px;}table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:10px;table-layout:fixed;}th{background:#1e3f7a;color:white;padding:6px 8px;text-align:left;font-size:9px;text-transform:uppercase;word-break:break-word;}td{padding:5px 8px;border-bottom:1px solid #edf2f7;word-break:break-word;vertical-align:top;}tr:nth-child(even){background:#f8faff;}@media print{body{margin:0;}button{display:none;}}';
+    var html='<html><head><meta charset="UTF-8"><title>Relatório</title><style>'+css+'</style></head><body>';
+    html+='<div class="header"><div><h1>📄 Relatório de Atendimentos</h1><div class="sub"><b>'+nomeExib+'</b> &nbsp;|&nbsp; Período: '+periodo+'</div></div><div><button onclick="window.print()" style="background:#1e3f7a;color:white;border:none;padding:8px 16px;border-radius:6px;font-size:12px;cursor:pointer;">🖨 Imprimir PDF</button></div></div>';
+    /* CARDS: Diferenças | Telefone | PI Mãe | Remissões Total | % Sucesso */
+    html+='<div class="cards">';
+    html+='<div class="card"><div class="card-val">'+difArr.length+'</div><div class="card-lbl">Diferenças</div></div>';
+    html+='<div class="card"><div class="card-val">'+telArr.length+'</div><div class="card-lbl">Telefone</div></div>';
+    html+='<div class="card"><div class="card-val">'+pisUnicos.length+'</div><div class="card-lbl">PI Mãe</div></div>';
+    html+='<div class="card"><div class="card-val">'+remArr.length+'</div><div class="card-lbl">Remissões Total</div></div>';
+    html+='<div class="card"><div class="card-val">'+pct+'%</div><div class="card-lbl">% Sucesso</div></div>';
+    html+='</div>';
+    /* DIFERENÇAS */
+    if(difArr.length>0){
+      html+='<h2>📞 Diferenças ('+difArr.length+')</h2><table><tr><th style="width:11%">Data</th><th style="width:11%">Responsável</th><th style="width:11%">Protocolo</th><th style="width:14%">Nome</th><th style="width:11%">Telefone</th><th style="width:9%">Valor</th><th style="width:11%">Tentativa 1</th><th style="width:11%">Tentativa 2</th><th style="width:11%">Tentativa 3</th></tr>';
+      difArr.forEach(function(r){if(!r)return;html+='<tr><td>'+(r.data||'')+'</td><td>'+(r.responsavel||'')+'</td><td>'+(r.protocolo||'')+'</td><td>'+(r.nome||'')+'</td><td>'+(r.telefone||'')+'</td><td>'+(r.valor||'')+'</td><td>'+(r.tent1||'')+'</td><td>'+(r.tent2||'')+'</td><td>'+(r.tent3||'')+'</td></tr>';});
+      html+='</table>';
+    }
+    /* TELEFONE */
+    if(telArr.length>0){
+      html+='<h2>📱 Telefone ('+telArr.length+')</h2><table><tr><th style="width:15%">Responsável</th><th style="width:15%">Data/Hora</th><th style="width:18%">Nome</th><th style="width:13%">Telefone</th><th style="width:13%">Protocolo</th><th style="width:26%">Motivo</th></tr>';
+      telArr.forEach(function(r){if(!r)return;html+='<tr><td>'+(r.operador||'')+'</td><td>'+(r.dataHora||'')+'</td><td>'+(r.nome||'')+'</td><td>'+(r.telefone||'')+'</td><td>'+(r.protocolo||'')+'</td><td>'+(r.motivo||'')+'</td></tr>';});
+      html+='</table>';
+    }
+    /* REMISSÕES MÃE */
+    if(maesArr.length>0){
+      html+='<h2>📄 Remissões Mãe ('+maesArr.length+')</h2>';
+      if(pisUnicos.length)html+='<p style="font-size:10px;color:#64748b;margin-bottom:6px;">PIs envolvidos: <b>'+pisUnicos.join(', ')+'</b></p>';
+      html+='<table><tr><th style="width:25%">Matrícula Mãe</th><th style="width:20%">Responsável</th><th style="width:20%">Mês/Ano</th><th style="width:35%">Nº PI</th></tr>';
+      maesArr.forEach(function(r){html+='<tr><td><b>'+(r.matricula||'')+'</b></td><td>'+(r.responsavel||'')+'</td><td>'+(r.mesAno||'')+'</td><td>'+(r.pi||'')+'</td></tr>';});
+      html+='</table>';
+    }
+    /* REMISSÕES TOTAL */
+    if(remArr.length>0){
+      html+='<h2>📋 Remissões Total ('+remArr.length+')</h2><table><tr><th style="width:20%">Matrícula</th><th style="width:16%">Tipo</th><th style="width:16%">Consta Averbação?</th><th style="width:16%">Responsável</th><th style="width:14%">Mês/Ano</th><th style="width:18%">Nº PI</th></tr>';
+      remArr.forEach(function(r){html+='<tr><td>'+(r.matricula||'')+'</td><td>'+(r.tipo||'')+'</td><td>'+(r.consta||'')+'</td><td>'+(r.responsavel||'')+'</td><td>'+(r.mesAno||'')+'</td><td>'+(r.pi||'')+'</td></tr>';});
+      html+='</table>';
+    }
+    html+='<div style="text-align:center;color:#94a3b8;font-size:9px;margin-top:20px;">Gerado em '+new Date().toLocaleString('pt-BR')+' | Sistema de Emolumentos</div>';
+    html+='</body></html>';
+    win.document.write(html);win.document.close();
+    showToast('✅ Relatório gerado!');
+  })
+  .withFailureHandler(function(e){showToast('Erro ao gerar relatório: '+e.message);})
+  .buscarAdminRelatorio(usuario,di,df);
+}
+
+/* ─── DASHBOARD ─── */
+function atualizarVelocimetro(pct){
+  var wrap=document.getElementById('gauge-svg-area');if(!wrap)return;
+  var p=Math.max(0,Math.min(100,pct)),W=260,H=160,cx=130,cy=130,R=100,Ri=65;
+  function dR(d){return d*Math.PI/180;}
+  function arc(d1,d2,r1,r2){var x1=cx+r1*Math.cos(dR(d1)),y1=cy+r1*Math.sin(dR(d1)),x2=cx+r1*Math.cos(dR(d2)),y2=cy+r1*Math.sin(dR(d2)),x3=cx+r2*Math.cos(dR(d2)),y3=cy+r2*Math.sin(dR(d2)),x4=cx+r2*Math.cos(dR(d1)),y4=cy+r2*Math.sin(dR(d1)),large=(d2-d1)>180?1:0;return`M${x1} ${y1}A${r1} ${r1} 0 ${large} 1 ${x2} ${y2}L${x3} ${y3}A${r2} ${r2} 0 ${large} 0 ${x4} ${y4}Z`;}
+  var nd=180+(p/100)*180,nx=cx+(R-25)*Math.cos(dR(nd)),ny=cy+(R-25)*Math.sin(dR(nd)),bx1=cx+8*Math.cos(dR(nd+90)),by1=cy+8*Math.sin(dR(nd+90)),bx2=cx+8*Math.cos(dR(nd-90)),by2=cy+8*Math.sin(dR(nd-90));
+  var labels='';[0,25,50,75,100].forEach(function(v){var d=180+(v/100)*180;labels+=`<text x="${cx+(R+22)*Math.cos(dR(d))}" y="${cy+(R+22)*Math.sin(dR(d))}" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="700" fill="#333">${v}</text>`;});
+  wrap.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${arc(180,240,R,Ri)}" fill="#d32f2f"/><path d="${arc(245,300,R,Ri)}" fill="#fbc02d"/><path d="${arc(305,360,R,Ri)}" fill="#7cb342"/>${labels}<polygon points="${nx},${ny} ${bx1},${by1} ${bx2},${by2}" fill="#333"/><circle cx="${cx}" cy="${cy}" r="6" fill="#333"/></svg>`;
+}
+
+function inicializarDashboard(){
+  google.script.run
+    .withSuccessHandler(function(d){
+      dashboardData=d;
+      function s(id,v){var el=document.getElementById(id);if(el)el.innerText=v;}
+      s('kpiHoje',d.hoje||0);s('kpiMes',d.mes||0);s('kpiSucesso',d.sucesso||0);s('kpiSemSucesso',d.semSucesso||0);s('kpiNota',d.nota||0);
+      s('resumoHoje',d.hoje||0);s('resumoMes',d.mes||0);s('resumoAviso',(d.percentAvisado||0)+'%');
+      atualizarVelocimetro(d.percentAvisado||0);
+      renderizarCalendarioDashboard();renderizarGraficoLinhaDashboard(d.linhaMes||[]);
+    })
+    .withFailureHandler(function(){showToast('Erro no dashboard');})
+    .buscarResumoDashboard();
+}
+function mudarMesDashboard(delta){dashboardMesAtual+=delta;if(dashboardMesAtual<0){dashboardMesAtual=11;dashboardAnoAtual--;}if(dashboardMesAtual>11){dashboardMesAtual=0;dashboardAnoAtual++;}renderizarCalendarioDashboard();}
+function renderizarCalendarioDashboard(){
+  var el=document.getElementById('dashboardCalendario'),titulo=document.getElementById('dashboardMesTitulo');
+  if(!el||!titulo||!dashboardData)return;
+  var meses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  titulo.innerText=meses[dashboardMesAtual]+' '+dashboardAnoAtual;
+  var prim=new Date(dashboardAnoAtual,dashboardMesAtual,1),ult=new Date(dashboardAnoAtual,dashboardMesAtual+1,0);
+  var ini=prim.getDay(),tot=ult.getDate(),ultAnt=new Date(dashboardAnoAtual,dashboardMesAtual,0).getDate();
+  var html='';
+  for(var i=ini-1;i>=0;i--)html+='<div class="calendar-day other-month"><div class="day-number">'+(ultAnt-i)+'</div></div>';
+  for(var d=1;d<=tot;d++){var k=dashboardAnoAtual+'-'+String(dashboardMesAtual+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');var n=(dashboardData.calendario[k]||{total:0}).total;html+='<div class="calendar-day"><div class="day-number">'+d+'</div>'+(n>0?'<div class="day-ligacoes" onclick="abrirModalDashboardDia(\''+k+'\')">'+n+'</div>':'')+'</div>';}
+  var rest=(7-((ini+tot)%7))%7;for(var j=1;j<=rest;j++)html+='<div class="calendar-day other-month"><div class="day-number">'+j+'</div></div>';
+  el.innerHTML=html;
+}
+function abrirModalDashboardDia(k){if(!dashboardData||!dashboardData.calendario[k])return;var info=dashboardData.calendario[k];var modal=document.getElementById('modalDashboardDia'),data=document.getElementById('modalDashboardData'),total=document.getElementById('modalDashboardTotal'),lista=document.getElementById('modalDashboardLista');if(!modal||!data||!total||!lista)return;var p=k.split('-');data.innerText=p[2]+'/'+p[1]+'/'+p[0];total.innerText='Total: '+info.total+' ligação(ões)';lista.innerHTML=info.lista.map(function(i){return'<div class="modal-dashboard-item"><strong>'+(i.nome||'-')+'</strong><div class="linha">Protocolo: '+(i.protocolo||'-')+'</div><div class="linha">Valor: '+(i.valor||'-')+'</div><div class="linha">Responsável: '+(i.responsavel||'-')+'</div><div class="linha">Status: '+(i.status||'-')+'</div></div>';}).join('');modal.style.display='flex';}
+function fecharModalDashboardDia(){var m=document.getElementById('modalDashboardDia');if(m)m.style.display='none';}
+function renderizarGraficoLinhaDashboard(lista){var canvas=document.getElementById('graficoLinhaDashboard');if(!canvas||!window.Chart)return;if(graficoLinhaDashboard)graficoLinhaDashboard.destroy();graficoLinhaDashboard=new Chart(canvas.getContext('2d'),{type:'line',data:{labels:lista.map(function(i){return i.dia;}),datasets:[{label:'Ligações',data:lista.map(function(i){return i.total;}),borderColor:'#2f6fda',backgroundColor:'rgba(47,111,218,0.10)',borderWidth:2,tension:0.35,fill:true,pointRadius:3,pointHoverRadius:4,pointBackgroundColor:'#fff',pointBorderColor:'#2f6fda',pointBorderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:'#64748b',font:{size:10}}},y:{beginAtZero:true,ticks:{stepSize:1,color:'#64748b',font:{size:10}},grid:{color:'#edf2f7'}}}}});}
+
+/* ─── LIGAÇÕES ─── */
+function carregarLigacoes(){var c=document.getElementById('areaCards');if(!c)return;google.script.run.withSuccessHandler(function(lista){if(!lista||!lista.length){c.className='';c.innerHTML='<div class="vazio" style="height:300px;"><div class="vazio-icon">📞</div><div class="vazio-titulo">Nenhuma ligação em andamento</div><button class="btn-sistema btn-azul" onclick="carregarLigacoes()">Atualizar</button></div>';return;}c.className='ligacoes-grid';lista.forEach(function(i){if(i.protocolo)_itemRegistry[String(i.protocolo)]=i;});var html=lista.map(function(i){return gerarCardDif(i,'visualizacao');}).join('');c.innerHTML=html;cacheLigacoes=html;if(window.lucide)lucide.createIcons();iniciarContadores();}).withFailureHandler(function(){showToast('Erro ao carregar ligações');}).buscarLigacoes();}
+function iniciarLoopLigacoes(){var iv=setInterval(function(){if(document.getElementById('areaCards'))carregarLigacoes();else clearInterval(iv);},15000);intervalosAtivos.push(iv);}
+
+/* ─── FILA ─── */
+function carregarFilaReal(){var equipe=(document.getElementById('equipe')||{}).value||'';if(!equipe){document.getElementById('nomeFila').innerText='Selecione a equipe';return;}google.script.run.withSuccessHandler(function(fs){fila=fs||[];if(!fila.length){document.getElementById('nomeFila').innerText='Sem operadores';return;}google.script.run.withSuccessHandler(function(idx){indexFila=idx||0;if(indexFila>=fila.length)indexFila=0;document.getElementById('nomeFila').innerText=fila[indexFila];atualizarMensagem();}).getIndexFilaServidor(equipe);}).buscarFilaPorEquipe(equipe);}
+function carregarProximaPessoa(){var el=document.getElementById('nomeFila');if(el)el.innerText=fila[indexFila]||'Ninguém';atualizarMensagem();}
+function atribuir(){atualizarMensagem();showToast('Responsável: '+(fila[indexFila]||'-'));}
+function pular(){var equipe=(document.getElementById('equipe')||{}).value||'';if(!equipe){showToast('Selecione a equipe!');return;}if(!fila||!fila.length){showToast('Sem operadores');return;}google.script.run.withSuccessHandler(function(idx){var novo=idx+1;if(novo>=fila.length)novo=0;google.script.run.withSuccessHandler(function(r){indexFila=r;carregarProximaPessoa();showToast('→ '+fila[novo]);}).setIndexFilaServidor(equipe,novo);}).getIndexFilaServidor(equipe);}
+
+/* ─── SALVAR DIFERENÇA ─── */
+function salvar(){
+  var btn=document.querySelector('.btn-cadastrar-final');
+  var g=function(id){return(document.getElementById(id)||{}).value||'';};
+  var dados={responsavel:fila[indexFila]||'',nome:g('nomeCliente'),telefone:g('telefone'),protocolo:g('protocolo'),valor:g('valor'),conferente:g('conferente'),cadastradoPor:window.usuarioLogado.nome.toUpperCase()};
+  if(!dados.responsavel){showToast('Atribua um responsável!');return;}if(!dados.nome){showToast('Preencha o nome!');return;}if(!dados.protocolo){showToast('Preencha o protocolo!');return;}if(!dados.valor){showToast('Preencha o valor!');return;}
+  if(btn){btn.innerText='Salvando...';btn.disabled=true;}
+  google.script.run.withSuccessHandler(function(){if(btn){btn.innerText='Cadastrar Diferença';btn.disabled=false;}showToast('Diferença cadastrada!');limpar();pular();iniciarMotorLigacoes();setActive(document.querySelectorAll('.menu-item')[1],'ligacoes');}).withFailureHandler(function(err){if(btn){btn.innerText='Cadastrar Diferença';btn.disabled=false;}showToast('Erro: '+err.message);}).salvarDiferenca(dados);
+}
+function atualizarMensagem(){var g=function(id){return(document.getElementById(id)||{}).value||'-';};var resp=fila[indexFila]||'-';var campo=document.getElementById('mensagem');if(!campo)return;campo.value='Olá '+resp+',\nAtribuí a você uma nova diferença de emolumentos, bom trabalho!\n\nProtocolo: '+g('protocolo')+'\nValor: '+g('valor')+'\nCliente: '+g('nomeCliente')+'\n\nCadastrado por: '+(window.usuarioLogado?window.usuarioLogado.nome.toUpperCase():'-');renderPreviewCard();}
+function copiarMensagem(){var m=document.getElementById('mensagem');if(m){m.select();document.execCommand('copy');showToast('Copiado!');}}
+function apagarMensagem(){var m=document.getElementById('mensagem');if(m){m.value='';showToast('Apagado.');}}
+function limpar(){['nomeCliente','telefone','protocolo','valor','conferente'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});renderPreviewCard();}
+function renderPreviewCard(){var p=document.getElementById('previewCard');if(!p)return;var g=function(id){return(document.getElementById(id)||{}).value||'-';};var resp=fila[indexFila]||'-';p.innerHTML='<div class="card-ligacao compacto"><div class="topo-ligacao"><div class="resp-wrap"><div class="avatar-mini">'+resp.charAt(0)+'</div><div class="resp">'+resp+'</div></div><div class="badge t1">Tentativa nº1</div></div><div class="proxima-ligacao">Próxima: -</div><div class="linha-div"></div><div class="dados"><div><b>Protocolo:</b> '+g('protocolo')+'</div><div><b>Nome:</b> '+g('nomeCliente')+'</div><div><b>Telefone:</b> '+g('telefone')+'</div><div><b>Valor:</b> '+g('valor')+'</div><div><b>Conferente:</b> '+g('conferente')+'</div><div><b>Por:</b> '+(window.usuarioLogado?window.usuarioLogado.nome.toUpperCase():'-')+'</div></div></div>';}
+
+/* ─── MINHAS DIFERENÇAS ─── */
+function renderMinhasDiferencas(){var c=document.getElementById('areaMinhasDif');if(!c)return;google.script.run.withSuccessHandler(function(lista){todasMinhasDiferencas=lista||[];if(!lista||!lista.length){c.className='';c.style.cssText='display:flex;justify-content:center;align-items:center;min-height:200px;';c.innerHTML='<div class="vazio"><div class="vazio-icon">📄</div><div class="vazio-titulo">Nenhuma diferença em andamento</div><button class="btn-sistema btn-azul" onclick="renderMinhasDiferencas()">Atualizar</button></div>';return;}exibirMinhasDiferencas(lista);}).withFailureHandler(function(){showToast('Erro ao carregar');}).buscarMinhasDiferencas(window.usuarioLogado.nome);}
+function exibirMinhasDiferencas(lista){var c=document.getElementById('areaMinhasDif');if(!c)return;c.className='ligacoes-grid';c.style.cssText='';var agora=Date.now();lista.forEach(function(i){i.semTentativa=(i.tentativa===1&&i.proximaTimestamp<=agora);if(i.protocolo)_itemRegistry[String(i.protocolo)]=i;});c.innerHTML=lista.map(function(i){return gerarCardDif(i);}).join('');if(window.lucide)lucide.createIcons();setTimeout(iniciarContadores,100);}
+function filtrarMinhasDiferencas(t){if(!todasMinhasDiferencas.length)return;var tr=t.toLowerCase().trim();exibirMinhasDiferencas(tr?todasMinhasDiferencas.filter(function(i){return String(i.nome||'').toLowerCase().includes(tr)||String(i.protocolo||'').toLowerCase().includes(tr)||String(i.telefone||'').toLowerCase().includes(tr);}):todasMinhasDiferencas);}
+function gerarCardDif(item,modo){modo=modo||'normal';var t=item.tentativa||1,ts=item.proximaTimestamp||Date.now();var proto=String(item.protocolo||'');if(proto)_itemRegistry[proto]=item;var botao='';if(modo!=='visualizacao'){if(t>=3)botao='<button class="btn-msg" style="background:#dc2626;" onclick="finalizarSemSucessoCard(\''+proto.replace(/'/g,"\\'")+'\')">Finalizar sem sucesso</button>';else botao='<button class="btn-msg" onclick="abrirTentativaById(\''+proto.replace(/'/g,"\\'")+'\')">Registrar tentativa</button>';}var jaVenceu=(item.sistemaStatus==='ATRASADO'||popupsFiredSet[proto]===true);var semTrat=jaVenceu?'<div class="trat-label" style="color:#ef4444;font-weight:800;font-size:11px;text-align:center;padding:3px 0;">TRATATIVA NÃO INICIADA</div>':'';return'<div class="card-ligacao '+(jaVenceu?'piscar':'')+'"><div class="topo-ligacao"><div class="resp-wrap"><div class="avatar-mini">'+(item.responsavel||'?').charAt(0)+'</div><div class="resp">'+(item.responsavel||'-')+'</div></div><div class="badge t'+Math.min(t,3)+'">Tentativa '+t+'</div></div>'+semTrat+'<div class="proxima-ligacao"><div class="contador" data-time="'+ts+'" data-proto="'+proto+'" data-fired="'+(jaVenceu?'1':'0')+'">'+(jaVenceu?'🔴 AGORA':'calculando...')+'</div></div><div class="linha-div"></div><div class="dados"><div><b>Protocolo:</b> '+proto+'</div><div><b>Nome:</b> '+(item.nome||'-')+'</div><div><b>Telefone:</b> '+(item.telefone||'-')+'</div><div><b>Valor:</b> '+(item.valor||'-')+'</div><div><b>Conferente:</b> '+(item.conferente||'-')+'</div><div><b>Por:</b> '+(item.cadastradoPor||'-')+'</div></div><div class="linha-div"></div>'+botao+'</div>';}
+function abrirTentativaById(proto){var item=_itemRegistry[proto];if(!item){showToast('Item não encontrado. Atualize a página.');return;}abrirTentativa(item);}
+function iniciarContadores(){if(intervalContadores)clearInterval(intervalContadores);intervalContadores=setInterval(function(){document.querySelectorAll('.contador').forEach(function(el){var proto=String(el.getAttribute('data-proto')||'');var fired=el.getAttribute('data-fired');if(fired==='1'){el.innerText='🔴 AGORA';el.style.color='#dc2626';return;}var ts=parseInt(el.dataset.time);if(!ts)return;var diff=ts-Date.now();var card=el.closest('.card-ligacao');if(diff<=0){el.setAttribute('data-fired','1');popupsFiredSet[proto]=true;google.script.run.marcarTratativaNaoIniciada(proto);var item=_itemRegistry[proto];var som=(document.getElementById('cfg_alarme_toggle')||{checked:true}).checked;if(som){try{new Audio('https://actions.google.com/sounds/v1/alarms/media_alerts_and_alarms_echo.ogg').play();}catch(e){}}if(item)mostrarPopupLigacao(item);if(card&&!card.querySelector('.trat-label')){var div=document.createElement('div');div.className='trat-label';div.style.cssText='color:#ef4444;font-weight:800;font-size:11px;text-align:center;padding:3px 0;width:100%;';div.innerText='TRATATIVA NÃO INICIADA';el.parentNode.insertBefore(div,el.nextSibling);}el.innerText='🔴 AGORA';el.style.color='#dc2626';if(card)card.classList.add('piscar');return;}var h=Math.floor(diff/3600000),min=Math.floor((diff%3600000)/60000),seg=Math.floor((diff%60000)/1000);el.innerText=h>0?h+'h '+min+'m '+seg+'s':min+'m '+seg+'s';el.style.color=diff<=60000?'#dc2626':'#64748b';if(diff<=60000&&card)card.classList.add('piscar');});},1000);if(typeof intervalosAtivos!=='undefined')intervalosAtivos.push(intervalContadores);}
+function abrirTentativa(item){if(!item||!item.protocolo){alert('Item inválido');return;}protocoloAtual=item.protocolo;function s(id,v){var el=document.getElementById(id);if(el)el.innerText=v;}s('m_nome',item.nome||'-');s('m_tel',item.telefone||'-');s('m_proto',item.protocolo||'-');s('m_valor',item.valor||'-');s('m_data',new Date().toLocaleString('pt-BR'));s('m_tentativa','TENTATIVA '+(item.tentativa||1));var sel=document.getElementById('tipoAtendimento');if(sel){sel.disabled=false;if(item.tentativa>=3){sel.value='sem_sucesso';}else{sel.value='atendeu';}}var chk=document.getElementById('chkAvisou');if(chk)chk.checked=false;var divAvisou=document.getElementById('div_avisou_conferente');if(divAvisou)divAvisou.style.display='flex';gerarTextos();document.getElementById('modalTentativa').style.display='flex';}
+function fecharModalTentativa(){document.getElementById('modalTentativa').style.display='none';protocoloAtual=null;}
+function gerarTextos(){var g=function(id){var el=document.getElementById(id);return el?el.innerText:'-';};var nome=g('m_nome'),proto=g('m_proto'),valor=g('m_valor'),tel=g('m_tel');var cenario=(document.getElementById('tipoAtendimento')||{}).value||'atendeu';var t1,t2;if(cenario==='atendeu'){t1='Foi realizado contato com o solicitante '+nome+' através do telefone '+tel+' a fim de informá-lo acerca da diferença de emolumentos de '+valor+' e o prazo para pagamento de 24h. Ciente ele informou que realizará o pagamento dentro do prazo.';t2='Olá tudo bem? Bom dia, (Boa tarde) protocolo '+proto+'. Foi realizado contato com o solicitante que está ciente e informou que irá realizar o pagamento dentro do prazo.';}else if(cenario==='nota'){t1='Foi realizado contato com o solicitante '+nome+' através do telefone '+tel+' a fim de informá-lo acerca da diferença de emolumentos de '+valor+' e o prazo para pagamento de 24h. Ciente, solicitou nota de exigência.';t2='Olá tudo bem? Bom dia, (Boa tarde) protocolo '+proto+'. Solicitou nota de exigência.';}else{t1='Foram realizadas 3 tentativas de contato com o solicitante '+nome+' através do telefone '+tel+' a fim de informá-lo acerca da diferença de emolumentos. SEM SUCESSO!.';t2='Olá tudo bem? Bom dia, (Boa tarde) protocolo '+proto+'. Tentativas de contato SEM SUCESSO.';}var e1=document.getElementById('txtAsgard'),e2=document.getElementById('txtConferente');if(e1)e1.value=t1;if(e2)e2.value=t2;}
+function fecharConfirmacaoPersonalizada(){document.getElementById('confirmacaoPersonalizada').style.display='none';}
+function confirmarAtendeu(){if(!protocoloAtual){alert('Protocolo não definido.');return;}var chk=document.getElementById('chkAvisou');if(!chk||!chk.checked){alert('❌ Marque o campo "Confirmei que avisou o conferente" primeiro!');return;}document.getElementById('confirmacaoPersonalizada').style.display='flex';document.getElementById('btnConfirmarAviso').onclick=function(){fecharConfirmacaoPersonalizada();google.script.run.withSuccessHandler(function(){fecharModalTentativa();showToast('✅ Finalizado!');carregarLigacoes();if(typeof renderMinhasDiferencas==='function')renderMinhasDiferencas();}).withFailureHandler(function(err){showToast('Erro: '+err.message);}).finalizarLigacaoServidor(protocoloAtual);};}
+function confirmarNaoAtendeu(){if(!protocoloAtual){alert('Protocolo não definido.');return;}var chk=document.getElementById('chkAvisou');if(!chk||!chk.checked){alert('❌ Marque o campo "Confirmei que avisou o conferente" primeiro!');return;}document.getElementById('confirmacaoPersonalizada').style.display='flex';document.getElementById('btnConfirmarAviso').onclick=function(){fecharConfirmacaoPersonalizada();google.script.run.withSuccessHandler(function(){showToast('Tentativa registrada!');fecharModalTentativa();carregarLigacoes();if(typeof renderMinhasDiferencas==='function')renderMinhasDiferencas();}).withFailureHandler(function(err){showToast('Erro: '+err.message);}).registrarNaoAtendeuServidor(protocoloAtual);};}
+function adiarLigacao(){if(!protocoloAtual){alert('Protocolo não definido.');return;}var min=(document.getElementById('tempoAdiar')||{}).value||'30';google.script.run.withSuccessHandler(function(){showToast('Adiado '+min+' min.');fecharModalTentativa();carregarLigacoes();renderMinhasDiferencas();}).withFailureHandler(function(err){showToast('Erro: '+err.message);}).adiarLigacaoServidor(protocoloAtual,min);}
+function finalizarSemSucessoCard(proto){var item=_itemRegistry[proto];if(!item||!item.protocolo){showToast('Item não encontrado.');return;}if(!confirm('Finalizar sem sucesso: '+item.protocolo+'?'))return;google.script.run.withSuccessHandler(function(){showToast('Finalizado sem sucesso.');carregarLigacoes();renderMinhasDiferencas();}).withFailureHandler(function(err){showToast('Erro: '+err.message);}).finalizarSemSucessoServidor(item.protocolo);}
+function iniciarMotorLigacoes(){if(timeoutMotor){clearTimeout(timeoutMotor);timeoutMotor=null;}google.script.run.withSuccessHandler(function(p){if(!p)return;var t=(p.proximaTimestamp||Date.now())-Date.now();if(t<0)t=0;timeoutMotor=setTimeout(function(){dispararLigacao(p);iniciarMotorLigacoes();},t);}).withFailureHandler(function(){}).buscarProximaLigacaoUsuario(window.usuarioLogado.nome);}
+function dispararLigacao(l){var som=(document.getElementById('cfg_alarme_toggle')||{checked:true}).checked;var pop=(document.getElementById('cfg_popup_toggle')||{checked:true}).checked;if(som){try{new Audio('https://actions.google.com/sounds/v1/alarms/media_alerts_and_alarms_echo.ogg').play();}catch(e){}}if(pop&&l&&l.protocolo&&!popupsFiredSet[l.protocolo]){popupsFiredSet[l.protocolo]=true;mostrarPopupLigacao(l);}}
+function mostrarPopupLigacao(l){var popup=document.createElement('div');popup.style.cssText='position:fixed;top:20px;right:20px;background:white;padding:16px;border-radius:12px;box-shadow:0 20px 40px rgba(0,0,0,0.2);z-index:9999;width:260px;font-size:13px;border-top:4px solid #1e3f7a;';popup.innerHTML='<strong style="color:#1e3f7a;">📞 Hora de ligar</strong><div style="margin-top:8px;"><b>'+l.nome+'</b><br>'+l.telefone+'<br>Prot: '+l.protocolo+'</div><button onclick="this.parentElement.remove()" style="margin-top:10px;width:100%;background:#1e3f7a;color:white;border:none;padding:8px;border-radius:8px;cursor:pointer;">OK</button>';document.body.appendChild(popup);setTimeout(function(){if(popup&&popup.remove)popup.remove();},15000);}
+
+/* ─── USUÁRIOS ─── */
+function carregarUsuarios(){var tb=document.getElementById('listaUsuarios');if(!tb)return;google.script.run.withSuccessHandler(function(us){tb.innerHTML=us.map(function(u){var a=u.ativo==='SIM';return'<tr style="border-bottom:1px solid #edf2f7;"><td style="padding:12px;font-size:11px;font-weight:600;color:#1e3f7a;text-align:center;">'+u.nome+'</td><td style="padding:12px;text-align:center;font-size:11px;color:#64748b;">'+u.funcao+'</td><td style="padding:12px;text-align:center;font-size:11px;color:#64748b;">'+(u.equipe||'-')+'</td><td style="padding:10px;text-align:center;"><button onclick="alternarSituacao(\''+u.nome+'\')" style="background:'+(a?'#1e3f7a':'#64748b')+';color:white;border:none;padding:7px 12px;border-radius:4px;font-size:10px;font-weight:bold;cursor:pointer;">'+(a?'DESATIVAR':'ATIVAR')+'</button></td><td style="padding:10px;text-align:center;"><button onclick="abrirModalRedefinirPin(\''+u.nome+'\')" style="background:#f1f5f9;color:#1e3f7a;border:1px solid #cbd5e1;padding:7px 12px;border-radius:4px;font-size:10px;cursor:pointer;">Redefinir PIN</button></td><td style="padding:10px;text-align:center;"><span style="font-size:10px;color:#94a3b8;">-</span></td></tr>';}).join('');}).withFailureHandler(function(){showToast('Erro ao carregar usuários');}).listarUsuarios();}
+function alternarSituacao(nome){showToast('Atualizando...');google.script.run.withSuccessHandler(function(s){showToast(s==='SIM'?'Ativado!':'Desativado!');carregarUsuarios();}).withFailureHandler(function(err){showToast('Erro: '+err.message);}).toggleUsuarioNoServidor(nome);}
+function abrirModalNovoUsuario(){var m=document.getElementById('modalNovoUsuario');if(m)m.style.display='flex';}
+function fecharModalNovoUsuario(){var m=document.getElementById('modalNovoUsuario');if(m)m.style.display='none';['new_user_nome','new_user_pin'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});}
+function processarCriarUsuario(){var dados={nome:(document.getElementById('new_user_nome')||{}).value||'',funcao:(document.getElementById('new_user_funcao')||{}).value||'TELEFONE',equipe:(document.getElementById('new_user_equipe')||{}).value||'MANHA',pin:(document.getElementById('new_user_pin')||{}).value||''};if(!dados.nome||!dados.pin){showToast('Preencha nome e PIN!');return;}if(dados.pin.length!==4){showToast('PIN deve ter 4 dígitos!');return;}google.script.run.withSuccessHandler(function(){showToast('Usuário criado!');fecharModalNovoUsuario();carregarUsuarios();}).withFailureHandler(function(err){showToast('Erro: '+err.message);}).criarUsuario(dados);}
+function abrirModalRedefinirPin(nome){usuarioParaRedefinirPin=nome;var lb=document.getElementById('label_nome_pin'),ip=document.getElementById('input_novo_pin'),m=document.getElementById('modalRedefinirPin');if(lb)lb.innerText='COLABORADOR: '+nome.toUpperCase();if(ip)ip.value='';if(m)m.style.display='flex';}
+function fecharModalRedefinirPin(){var m=document.getElementById('modalRedefinirPin');if(m)m.style.display='none';}
+function processarRedefinirPin(){var pin=(document.getElementById('input_novo_pin')||{}).value||'';if(pin.length!==4){showToast('PIN deve ter 4 dígitos!');return;}google.script.run.withSuccessHandler(function(){showToast('PIN atualizado!');fecharModalRedefinirPin();}).withFailureHandler(function(err){showToast('Erro: '+err.message);}).atualizarPinNoServidor(usuarioParaRedefinirPin,pin);}
+function salvarConfiguracoesGeraisUI(){var cfg={intervalo:(document.getElementById('cfg_intervalo')||{}).value||'30',maxTentativas:(document.getElementById('cfg_max_tentativas')||{}).value||'3',alarme:(document.getElementById('cfg_alarme_toggle')||{checked:true}).checked,exibirPopup:(document.getElementById('cfg_popup_toggle')||{checked:true}).checked};google.script.run.withSuccessHandler(function(){showToast('Configurações salvas!');}).withFailureHandler(function(err){showToast('Erro: '+err.message);}).salvarPreferenciasServidor(cfg);}
+function mudarCor(cor){document.querySelectorAll('.sidebar').forEach(function(el){el.style.background='linear-gradient(160deg,'+cor+','+cor+'cc)';});var st=document.getElementById('tema-din')||document.createElement('style');st.id='tema-din';st.innerHTML='.menu-item.active{color:'+cor+'!important;}.btn-atribuir,.btn-cadastrar-final,.rem-btn:not(.cinza):not(.rem-btn-verde),.alarm-save-btn{background:linear-gradient(135deg,'+cor+','+cor+'dd)!important;}.menu-item.active::after{background:white;}';document.head.appendChild(st);showToast('Tema aplicado!');}
+
+/* ─── CHAT ─── */
+function abrirChatGeral(){chatModo='geral';protocoloAtual=null;var t=document.getElementById('chatTitulo');if(t)t.innerText='Chat Geral';document.querySelectorAll('.chat-item').forEach(function(el){el.classList.remove('active-chat');});var g=document.getElementById('chatGeralItem');if(g)g.classList.add('active-chat');atualizarChatTempoReal();}
+function abrirChatDif(prot){chatModo='dif';protocoloAtual=prot;var t=document.getElementById('chatTitulo');if(t)t.innerText='Protocolo: '+prot;document.querySelectorAll('.chat-item').forEach(function(el){el.classList.remove('active-chat');});atualizarChatTempoReal();}
+function enviarChat(){var input=document.getElementById('chatInput');var msg=input&&input.value.trim();if(!msg)return;if(chatModo==='dif'&&!protocoloAtual){showToast('Selecione um protocolo!');return;}var payload={tipo:chatModo,protocolo:protocoloAtual||'',usuario:window.usuarioLogado.nome.toUpperCase(),mensagem:msg,data:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};if(input)input.value='';google.script.run.withSuccessHandler(function(){atualizarChatTempoReal();}).salvarMensagemChat(payload);}
+function atualizarChatTempoReal(){if(!document.getElementById('chatArea'))return;google.script.run.withSuccessHandler(function(lista){if(!lista)return;renderChat(lista.filter(function(item){return chatModo==='geral'?item.tipo==='geral':String(item.protocolo)===String(protocoloAtual);}));}).buscarMensagensChat();}
+function renderChat(msgs){var area=document.getElementById('chatArea');if(!area)return;if(!msgs||!msgs.length){area.innerHTML='<div style="text-align:center;color:#94a3b8;margin-top:30px;font-size:13px;">Nenhuma mensagem ainda.</div>';return;}var eu=(window.usuarioLogado&&window.usuarioLogado.nome||'').toUpperCase();area.innerHTML=msgs.map(function(m){var meu=(m.usuario||'').toUpperCase()===eu;return'<div style="display:flex;flex-direction:column;align-items:'+(meu?'flex-end':'flex-start')+';margin-bottom:12px;"><span style="font-size:10px;color:#94a3b8;margin-bottom:3px;">'+m.usuario+' · '+m.data+'</span><div style="background:'+(meu?'linear-gradient(135deg,#2f5fb3,#1e3f7a)':'#f1f5f9')+';color:'+(meu?'white':'#1e293b')+';padding:10px 14px;border-radius:'+(meu?'18px 18px 4px 18px':'18px 18px 18px 4px')+';max-width:80%;word-wrap:break-word;font-size:13px;line-height:1.5;">'+m.mensagem+'</div></div>';}).join('');area.scrollTop=area.scrollHeight;}
+function carregarListaDif(){var el=document.getElementById('listaDif');if(!el)return;google.script.run.withSuccessHandler(function(lista){if(!lista||!lista.length){el.innerHTML='<small style="padding:10px;color:#94a3b8;">Nenhum protocolo</small>';return;}el.innerHTML=lista.slice(-15).reverse().map(function(item){return'<div class="chat-item" onclick="abrirChatDif(\''+item.protocolo+'\')" style="padding:10px;cursor:pointer;border-bottom:1px solid #eee;font-size:13px;margin-bottom:4px;"><strong>'+item.protocolo+'</strong><br><small style="color:#64748b;">'+(item.nome||'').split(' ')[0]+'</small></div>';}).join('');}).buscarLigacoes();}
+
+/* ─── ALARME ─── */
+var alarmTimers=[],alarmFlipTimer=null,alarmPausaAtual={idx:0,dur:10,nome:''};
+function alarmAutoSalvar(){var h1=(document.getElementById('alarm_h1')||{}).value||'';var h2=(document.getElementById('alarm_h2')||{}).value||'';var h3=(document.getElementById('alarm_h3')||{}).value||'';google.script.run.withSuccessHandler(function(){alarmConfigurar();}).withFailureHandler(function(){}).salvarPausas(window.usuarioLogado.nome,{p1:h1,p2:h2,p3:h3});}
+function alarmSalvar(){var h1=(document.getElementById('alarm_h1')||{}).value||'';var h2=(document.getElementById('alarm_h2')||{}).value||'';var h3=(document.getElementById('alarm_h3')||{}).value||'';google.script.run.withSuccessHandler(function(){showToast('Horários salvos');alarmConfigurar();}).withFailureHandler(function(){showToast('Erro ao salvar');}).salvarPausas(window.usuarioLogado.nome,{p1:h1,p2:h2,p3:h3});}
+function iniciarTelaAlarme(){var h1=document.getElementById('alarm_h1'),h2=document.getElementById('alarm_h2'),h3=document.getElementById('alarm_h3');google.script.run.withSuccessHandler(function(p){if(!p)return;if(h1&&(!h1.value||h1.value===""))h1.value=p.p1||"";if(h2&&(!h2.value||h2.value===""))h2.value=p.p2||"";if(h3&&(!h3.value||h3.value===""))h3.value=p.p3||"";alarmConfigurar();}).withFailureHandler(function(){}).buscarPausas(window.usuarioLogado.nome);}
+function alarmConfigurar(){if(document.getElementById('flip-overlay')&&document.getElementById('flip-overlay').style.display==='flex')return;alarmTimers.forEach(function(t){clearTimeout(t);});alarmTimers=[];var campos=['alarm_h1','alarm_h2','alarm_h3'],durs=[10,20,10];campos.forEach(function(id,idx){var el=document.getElementById(id);if(!el||!el.value)return;var parts=el.value.split(':'),now=new Date(),tgt=new Date();tgt.setHours(Number(parts[0]),Number(parts[1]),0,0);var diff=tgt-now;var st=document.getElementById('alarm_s'+(idx+1));if(diff<0){if(st&&st.innerText.indexOf('Programada')===-1){st.className='alarm-status';st.innerText='Encerrada hoje';}return;}if(st){st.className='alarm-status ativa';st.innerText='Programada: '+el.value;}var t=setTimeout(function(){alarmDisparar(idx);},diff);alarmTimers.push(t);var aviso=diff-120000;if(aviso>0){var ta=setTimeout(function(){alarmAnunciar(idx);},aviso);alarmTimers.push(ta);}});}
+function alarmAnunciar(idx){var nomes=['primeira','segunda','terceira'],durs=[10,20,10];var nome=window.usuarioLogado?window.usuarioLogado.nome.split('.')[0]:'';nome=nome.charAt(0).toUpperCase()+nome.slice(1);if('speechSynthesis' in window){var utt=new SpeechSynthesisUtterance(nome+', '+nomes[idx]+' pausa '+durs[idx]+' em 2 minutos.');utt.lang='pt-BR';window.speechSynthesis.speak(utt);}}
+function alarmDisparar(idx){var durs=[10,20,10],nomes=['1ª Pausa '+durs[0]+' min','2ª Pausa '+durs[1]+' min','3ª Pausa '+durs[2]+' min'];alarmPausaAtual={idx:idx,dur:durs[idx],nome:nomes[idx]};var nome=window.usuarioLogado?window.usuarioLogado.nome.split('.')[0]:'';nome=nome.charAt(0).toUpperCase()+nome.slice(1);var pu=document.getElementById('alarm-popup-user'),pt=document.getElementById('alarm-popup-title'),ps=document.getElementById('alarm-popup-sub');if(pu)pu.innerText=nome;if(pt)pt.innerText='PAUSA '+durs[idx];if(ps)ps.innerText=nomes[idx];var popup=document.getElementById('alarm-popup');if(popup)popup.style.display='flex';try{var ctx=new AudioContext(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.setValueAtTime(.5,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+0.4);o.start();o.stop(ctx.currentTime+0.4);}catch(e){}}
+function alarmIniciar(){var popup=document.getElementById('alarm-popup');if(popup)popup.style.display='none';var seg=alarmPausaAtual.dur*60;var flip=document.getElementById('flip-overlay'),titulo=document.getElementById('flip-titulo');if(titulo)titulo.innerText=alarmPausaAtual.nome;if(flip)flip.style.display='flex';alarmFlipContagem(seg);}
+function alarmAdiar(){var popup=document.getElementById('alarm-popup');if(popup)popup.style.display='none';setTimeout(function(){alarmDisparar(alarmPausaAtual.idx);},300000);showToast('Pausa adiada 5 minutos');}
+function alarmFlipContagem(seg){if(alarmFlipTimer)clearInterval(alarmFlipTimer);var restante=seg,atrasado=false;function atualizar(){if(restante<=0&&!atrasado){atrasado=true;}var exibir=Math.abs(restante),m=Math.floor(exibir/60),s=exibir%60;var ms=String(m).padStart(2,'0'),ss=String(s).padStart(2,'0');var d1=document.getElementById('fd-m1'),d2=document.getElementById('fd-m2'),d3=document.getElementById('fd-s1'),d4=document.getElementById('fd-s2');if(d1)d1.innerText=ms[0];if(d2)d2.innerText=ms[1];if(d3)d3.innerText=ss[0];if(d4)d4.innerText=ss[1];var at=document.getElementById('flip-atraso');if(atrasado){if(at)at.innerText='ATRASO: '+Math.abs(restante)+'s';}else{if(at)at.innerText='';}restante--;}atualizar();alarmFlipTimer=setInterval(atualizar,1000);}
+function alarmEncerrar(){if(alarmFlipTimer)clearInterval(alarmFlipTimer);var flip=document.getElementById('flip-overlay');if(flip)flip.style.display='none';showToast('Pausa encerrada!');}
+
+/* ─── FORMATADORES ─── */
+function formatarTelefone(input){var v=input.value.replace(/\D/g,'');if(v.length>11)v=v.slice(0,11);if(v.length>=2)v='('+v.slice(0,2)+') '+v.slice(2);if(v.length>=10)v=v.replace(/^((\d{2})\s\d)(\d{4})(\d+)/,'$1 $2-$3');input.value=v;atualizarMensagem();}
+function formatarValor(input){var v=input.value.replace(/\D/g,'');if(!v){atualizarMensagem();return;}v=(parseInt(v)/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');input.value='R$ '+v;atualizarMensagem();}
+function formatarProtocolo(valor){if(!valor)return'';valor=valor.replace(/\D/g,'');return valor.replace(/(\d{3})(\d{3})(\d{3})/,'$1.$2.$3');}
+function fmtTelProto(input){var v=input.value.replace(/\D/g,'');if(v.length>9)v=v.slice(0,9);if(v.length>=3)v=v.slice(0,3)+'.'+v.slice(3);if(v.length>=7)v=v.slice(0,7)+'.'+v.slice(7);input.value=v;}
+function copiarTexto(id){var c=document.getElementById(id);if(!c)return;c.select();document.execCommand('copy');showToast('Copiado!');}
+function showToast(msg){var t=document.createElement('div');t.className='toast show';t.innerText=msg;document.body.appendChild(t);setTimeout(function(){if(t&&t.remove)t.remove();},2500);}
+function animarNumero(el,fim){var inicio=parseInt(el.innerText)||0;if(inicio===fim){el.innerText=fim;return;}var passo=fim>inicio?1:-1,passos=Math.abs(fim-inicio),intervalo=Math.max(16,Math.floor(400/passos));var iv=setInterval(function(){inicio+=passo;el.innerText=inicio;if(inicio===fim)clearInterval(iv);},intervalo);}
+
+/* ─── TELEFONE ─── */
+function _tlTelefone(){return'<style>.tel-grid{display:grid;grid-template-columns:320px 1fr;gap:12px;height:calc(100% - 58px);min-height:0;}.tel-col-left{display:flex;flex-direction:column;gap:0;min-height:0;overflow:hidden;}.tel-form-scroll{flex:1;overflow-y:auto;padding:8px 10px 0 10px;}.tel-card{background:white;border-radius:18px;box-shadow:0 4px 16px rgba(30,63,122,0.07);}.tel-label{font-size:8px;font-weight:700;text-transform:uppercase;color:#64748b;letter-spacing:.4px;margin:8px 0 2px;display:block;}.tel-input{width:100%;padding:6px 10px;border-radius:8px;border:1px solid #e2e8f0;background:#f8faff;color:#1e293b;font-size:13px;outline:none;transition:.2s;}.tel-input:focus{border-color:#2f5fb3;background:white;box-shadow:0 0 0 2px rgba(47,95,179,.1);}.tel-select{width:100%;padding:6px 10px;border-radius:8px;border:1px solid #e2e8f0;background:#f8faff;color:#1e293b;font-size:12px;outline:none;cursor:pointer;}.tel-textarea{width:100%;padding:6px 10px;border-radius:8px;border:1px solid #e2e8f0;background:#f8faff;color:#1e293b;font-size:13px;outline:none;resize:none;min-height:72px;}.tel-retorno{display:flex;gap:8px;flex-wrap:wrap;margin-top:3px;}.tel-retorno label{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600;cursor:pointer;color:#475569;}.tel-btn-cad{width:100%;padding:11px;border:none;border-radius:0 0 18px 18px;background:linear-gradient(135deg,#2f5fb3,#1e3f7a);color:white;font-weight:700;font-size:13px;cursor:pointer;transition:.2s;flex-shrink:0;}.tel-btn-cad:hover{filter:brightness(1.08);}.tel-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;}.tel-kpi{background:white;border-radius:10px;padding:8px 6px;text-align:center;box-shadow:0 2px 6px rgba(30,63,122,.06);}.tel-kpi-label{font-size:8px;font-weight:700;text-transform:uppercase;color:#94a3b8;letter-spacing:.3px;margin-bottom:2px;}.tel-kpi-val{font-size:16px;font-weight:800;color:#1e3f7a;}.tel-busca{width:100%;padding:9px 12px;border:none;border-radius:10px;background:rgba(255,255,255,.8);font-size:13px;outline:none;margin-bottom:8px;}.tel-tabela-wrap{flex:1;overflow-y:auto;border-radius:14px;background:white;box-shadow:0 4px 16px rgba(30,63,122,.06);min-height:0;}.tel-tabela{width:100%;border-collapse:collapse;font-size:11px;}.tel-tabela thead th{position:sticky;top:0;background:#f8faff;padding:5px 6px;font-size:9px;font-weight:700;color:#64748b;text-align:left;border-bottom:2px solid #e2e8f0;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;}.tel-tabela thead th.col-motivo{width:45%;}.tel-tabela tbody tr{border-bottom:1px solid #f1f5f9;transition:.15s;}.tel-tabela tbody tr:hover{background:#f8faff;}.tel-tabela td{padding:5px 6px;color:#475569;white-space:nowrap;font-size:11px;vertical-align:middle;}.tel-tabela td.col-motivo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px;}.tel-sup{color:#ef4444;font-weight:700;}.highlight{background:#fef08a;border-radius:3px;padding:0 2px;}@keyframes telEntrar{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}.tel-nova-linha{animation:telEntrar .3s ease;}</style><div class="tel-grid"><div class="tel-col-left tel-card"><div class="tel-form-scroll"><div style="font-size:12px;font-weight:800;text-transform:uppercase;color:#1e3f7a;margin-bottom:4px;padding-top:2px;">Cadastrar Atendimento</div><span class="tel-label">Nome</span><input id="tel_nome" class="tel-input" placeholder="Nome do Usuário"><span class="tel-label">Telefone</span><input id="tel_fone" class="tel-input" placeholder="(00) 0 0000-0000" oninput="fmtTelFone(this)"><span class="tel-label">Protocolo</span><input id="tel_proto" class="tel-input" placeholder="000.000.000" oninput="fmtTelProto(this)" maxlength="11"><span class="tel-label">Tipo (opcional)</span><select id="tel_tipo" class="tel-select" onchange="telAplicarTipo()"><option value="">-- Selecione --</option><option>Balcão</option><option>Contraditório</option><option>Análise</option><option>Conferência</option><option>Pré Auditoria</option><option>Assinatura</option><option>Digitalização</option><option>Certidão Pós Registro</option><option>Auditoria</option><option>Protocolo Finalizado</option><option>Revisão de Exigência</option><option>Envio de Nota de Exigência</option><option>Diferença de Emolumentos</option><option>Envio de Nota Fiscal</option><option>Exame e Cálculo - Análise</option><option>Exame e Cálculo - Envio de Nota de Exigência</option><option>ONR - Conferência</option><option>ONR - Análise</option><option>ONR - Nota de Exigência</option><option>Ligação Caiu</option><option>Ligação Muda</option><option>Ligou Errado</option><option>Transferência de Ligação</option></select><span class="tel-label">Motivo do Atendimento</span><textarea id="tel_motivo" class="tel-textarea" placeholder="Descreva o motivo..."></textarea><span class="tel-label">Retorno</span><div class="tel-retorno"><label><input type="checkbox" id="tel_r1" onchange="telMarcaRetorno(\'1\')"> 1 min</label><label><input type="checkbox" id="tel_r30" onchange="telMarcaRetorno(\'30\')"> 30 min</label><label><input type="checkbox" id="tel_r60" onchange="telMarcaRetorno(\'60\')"> 60 min</label><label><input type="checkbox" id="tel_sup"> Supervisão</label></div><div style="height:6px;"></div></div><button class="tel-btn-cad" onclick="telCadastrar()">CADASTRAR ATENDIMENTO</button></div><div style="display:flex;flex-direction:column;min-height:0;"><div class="tel-kpi-row"><div class="tel-kpi"><div class="tel-kpi-label">Hoje</div><div class="tel-kpi-val" id="tel_kpi_hoje">-</div></div><div class="tel-kpi"><div class="tel-kpi-label">Mês</div><div class="tel-kpi-val" id="tel_kpi_mes">-</div></div><div class="tel-kpi"><div class="tel-kpi-label">Supervisão</div><div class="tel-kpi-val" id="tel_kpi_sup">-</div></div><div class="tel-kpi"><div class="tel-kpi-label">Data</div><div class="tel-kpi-val" id="tel_kpi_data" style="font-size:12px;">-</div></div></div><input id="tel_busca" class="tel-busca" placeholder="🔍 Pesquisar atendimento..." oninput="telFiltrar()"><div class="tel-tabela-wrap"><table class="tel-tabela"><thead><tr><th>Data e Hora</th><th>Nome</th><th>Telefone</th><th>Protocolo</th><th class="col-motivo">Motivo</th><th></th></tr></thead><tbody id="tel_tbody"></tbody></table></div></div></div><div id="tel_popup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);z-index:9999;align-items:center;justify-content:center;"><div style="background:white;border-radius:20px;width:380px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.2);"><div style="padding:16px 20px;background:linear-gradient(135deg,#1e3f7a,#2f5fb3);color:white;font-weight:800;font-size:14px;">📞 RETORNO</div><div id="tel_popup_body" style="padding:18px;font-size:13px;line-height:1.8;color:#475569;"></div><div style="display:flex;gap:10px;padding:14px;border-top:1px solid #f1f5f9;"><button onclick="telPopupOk()" style="flex:1;padding:11px;background:linear-gradient(135deg,#22c55e,#16a34a);color:white;border:none;border-radius:10px;font-weight:700;cursor:pointer;">✔ Atendeu</button><button onclick="telPopupAdiar()" style="flex:1;padding:11px;background:#f1f5f9;color:#1e3f7a;border:none;border-radius:10px;font-weight:700;cursor:pointer;">⏱ Adiar 10 min</button></div></div></div><div id="tel_modal_edit" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);z-index:9999;align-items:center;justify-content:center;"><div style="background:white;border-radius:18px;width:360px;box-shadow:0 25px 60px rgba(0,0,0,.2);overflow:hidden;"><div style="padding:14px 16px;background:linear-gradient(135deg,#1e3f7a,#2f5fb3);color:white;font-weight:800;font-size:13px;">✏️ Editar Atendimento</div><div style="padding:14px;display:flex;flex-direction:column;gap:8px;"><input id="edit_nome" class="tel-input" placeholder="Nome"><input id="edit_fone" class="tel-input" placeholder="Telefone"><input id="edit_proto" class="tel-input" placeholder="Protocolo"><textarea id="edit_motivo" class="tel-textarea" placeholder="Motivo"></textarea></div><div style="display:flex;gap:8px;padding:12px;border-top:1px solid #f1f5f9;"><button onclick="telSalvarEdicao()" style="flex:1;" class="tel-btn-cad">Salvar</button><button onclick="telFecharModal()" style="flex:1;background:#f1f5f9;color:#1e3f7a;border:none;border-radius:10px;font-weight:700;cursor:pointer;">Cancelar</button></div></div></div>';}
+
+var telDadosRetornoAtual={},telRetornoTimeout=null;
+function iniciarTelefone(){telCarregar();var inp=document.getElementById('tel_nome');if(inp)inp.focus();var d=document.getElementById('tel_kpi_data');if(d)d.innerText=new Date().toLocaleDateString('pt-BR');}
+function telAbrirEdicao(i){var item=window.telLista[i];if(!item)return;document.getElementById('edit_nome').value=item.nome||'';document.getElementById('edit_fone').value=item.telefone||'';document.getElementById('edit_proto').value=item.protocolo||'';document.getElementById('edit_motivo').value=item.motivo||'';window.telEditIndex=i;window.telEditOriginal={nome:item.nome||'',telefone:item.telefone||'',protocolo:item.protocolo||''};document.getElementById('tel_modal_edit').style.display='flex';}
+function telFecharModal(){document.getElementById('tel_modal_edit').style.display='none';}
+function telSalvarEdicao(){var i=window.telEditIndex,item=window.telLista[i];if(!item)return;item.nome=document.getElementById('edit_nome').value.trim();item.telefone=document.getElementById('edit_fone').value.trim();item.protocolo=document.getElementById('edit_proto').value.trim();item.motivo=document.getElementById('edit_motivo').value.trim();google.script.run.withSuccessHandler(function(){showToast('Atualizado!');telFecharModal();telCarregar();}).withFailureHandler(function(err){showToast('Erro: '+err.message);}).atualizarLigacao({nome:item.nome,telefone:item.telefone,protocolo:item.protocolo,motivo:item.motivo,nomeOriginal:window.telEditOriginal.nome,telefoneOriginal:window.telEditOriginal.telefone,protocoloOriginal:window.telEditOriginal.protocolo});}
+function fmtTelFone(input){var v=input.value.replace(/\D/g,'');if(v.length>11)v=v.slice(0,11);if(v.length<=10)v=v.replace(/^(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');else v=v.replace(/^(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');input.value=v;}
+function telAplicarTipo(){var tipo=(document.getElementById('tel_tipo')||{}).value.trim();var motivo=document.getElementById('tel_motivo');if(!motivo)return;var texto=motivo.value.replace(/^\[.+?\]\s*/,'').trim();motivo.value=tipo?('['+tipo+'] '+texto):texto;}
+function telMarcaRetorno(t){var r1=document.getElementById('tel_r1'),r30=document.getElementById('tel_r30'),r60=document.getElementById('tel_r60');if(t==='1'){r30.checked=false;r60.checked=false;}if(t==='30'){r1.checked=false;r60.checked=false;}if(t==='60'){r1.checked=false;r30.checked=false;}}
+function telCadastrar(){var nome=(document.getElementById('tel_nome')||{}).value.trim(),fone=(document.getElementById('tel_fone')||{}).value.trim(),proto=formatarProtocolo((document.getElementById('tel_proto')||{}).value.trim()),tipo=(document.getElementById('tel_tipo')||{}).value.trim(),motivoRaw=(document.getElementById('tel_motivo')||{}).value.trim(),motivoTexto=motivoRaw.replace(/^\[.+?\]\s*/,'').trim(),motivo=tipo?('['+tipo+'] '+motivoTexto).trim():motivoTexto;var sup=(document.getElementById('tel_sup')||{}).checked,r1=(document.getElementById('tel_r1')||{}).checked,r30=(document.getElementById('tel_r30')||{}).checked,r60=(document.getElementById('tel_r60')||{}).checked,retorno=r1?'1 MIN':r30?'30 MIN':r60?'60 MIN':'';if(!nome||!fone||!proto){showToast('⚠️ Preencha nome, telefone e protocolo!');return;}if(!motivoTexto&&!tipo){showToast('⚠️ Informe o motivo ou selecione um tipo!');return;}var dados={nome:nome,telefone:fone,protocolo:proto,motivo:motivo||tipo,supervisao:sup,retorno:retorno,operador:window.usuarioLogado?window.usuarioLogado.nome:''};google.script.run.withSuccessHandler(function(){if(retorno){var ms=retorno==='1 MIN'?60000:retorno==='30 MIN'?1800000:3600000;telDadosRetornoAtual=dados;if(telRetornoTimeout)clearTimeout(telRetornoTimeout);telRetornoTimeout=setTimeout(function(){telMostrarPopup(telDadosRetornoAtual);},ms);showToast('⏰ Retorno agendado: '+retorno);}telLimpar();telCarregar();showToast('✅ Atendimento cadastrado!');}).withFailureHandler(function(err){showToast('Erro: '+err.message);}).salvarLigacao(dados);}
+function telCarregar(){google.script.run.withSuccessHandler(function(lista){if(!lista)lista=[];var tb=document.getElementById('tel_tbody');if(!tb)return;tb.innerHTML='';var hoje=new Date().toLocaleDateString('pt-BR'),mes=new Date().getMonth(),ano=new Date().getFullYear(),cHoje=0,cMes=0,cSup=0;window.telLista=lista;lista.forEach(function(item,i){if(!item.nome)return;var dStr=item.dataHora||'';if(dStr){var dp=dStr.split(' ')[0].split('/'),d=new Date(Number(dp[2]),Number(dp[1])-1,Number(dp[0]));if(!isNaN(d.getTime())){if(dStr.split(' ')[0]===hoje)cHoje++;if(d.getMonth()===mes&&d.getFullYear()===ano){cMes++;if(item.supervisao)cSup++;}}}var motivoSeguro=(item.motivo||'').replace(/"/g,'&quot;');var tr=document.createElement('tr');tr.className='tel-nova-linha';tr.innerHTML='<td>'+dStr+'</td><td>'+(item.nome||'')+'</td><td>'+(item.telefone||'')+'</td><td class="'+(item.supervisao?'tel-sup':'')+'">'+(item.protocolo||'')+'</td><td class="col-motivo" data-tip="'+motivoSeguro+'">'+(item.motivo||'')+'</td><td style="text-align:center;"><i data-lucide="pencil" style="width:16px;height:16px;cursor:pointer;color:#64748b;" onclick="telAbrirEdicao('+i+')"></i></td>';tb.appendChild(tr);});if(typeof lucide!=='undefined')lucide.createIcons();var kh=document.getElementById('tel_kpi_hoje');if(kh)animarNumero(kh,cHoje);var km=document.getElementById('tel_kpi_mes');if(km)animarNumero(km,cMes);var ks=document.getElementById('tel_kpi_sup');if(ks)animarNumero(ks,cSup);}).withFailureHandler(function(){showToast('Erro ao carregar atendimentos');}).listarLigacoes(window.usuarioLogado.nome.toLowerCase().replace(/\s+/g,'.'));}
+function telFiltrar(){var termo=(document.getElementById('tel_busca')||{}).value.toLowerCase().trim();var linhas=document.querySelectorAll('#tel_tbody tr');linhas.forEach(function(tr){tr.innerHTML=tr.innerHTML.replace(/<span class="highlight">(.*?)<\/span>/g,'$1');if(!termo){tr.style.display='';return;}if(tr.innerText.toLowerCase().includes(termo)){tr.style.display='';tr.innerHTML=tr.innerHTML.replace(new RegExp('('+termo.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<span class="highlight">$1</span>');}else{tr.style.display='none';}});}
+function telLimpar(){['tel_nome','tel_fone','tel_proto','tel_motivo'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});['tel_r1','tel_r30','tel_r60','tel_sup'].forEach(function(id){var el=document.getElementById(id);if(el)el.checked=false;});var ts=document.getElementById('tel_tipo');if(ts)ts.value='';}
+function telMostrarPopup(d){var popup=document.getElementById('tel_popup');if(!popup)return;telDadosRetornoAtual=d;document.getElementById('tel_popup_body').innerHTML='<b>Nome:</b> '+d.nome+'<br><b>Telefone:</b> '+d.telefone+'<br><b>Protocolo:</b> '+d.protocolo;popup.style.display='flex';try{new Audio('https://actions.google.com/sounds/v1/alarms/media_alerts_and_alarms_echo.ogg').play();}catch(e){}}
+function telPopupOk(){var popup=document.getElementById('tel_popup');if(popup)popup.style.display='none';showToast('Retorno registrado!');}
+function telPopupAdiar(){var popup=document.getElementById('tel_popup');if(popup)popup.style.display='none';var d=telDadosRetornoAtual;setTimeout(function(){telMostrarPopup(d);},600000);showToast('Adiado 10 minutos');}
+
+/* ─── REMISSÕES ─── */
+function _tlRemissoes(){return'<style>.rem-outer{display:flex;flex-direction:column;height:calc(100% - 58px);gap:6px;overflow:hidden;}.rem-kpi-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:8px;}.rem-wrap{display:grid;grid-template-columns:300px 1fr 320px;gap:12px;flex:1;min-height:0;overflow:hidden;}.rem-col{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden;}.rem-badge-conexao{font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;color:white;display:inline-block;}</style><div class="rem-outer"><div style="display:flex;justify-content:flex-end;"><span id="rem_badge_conexao" class="rem-badge-conexao" style="background:#22c55e;">Conectado</span></div><div class="rem-wrap"><div class="rem-col"><div class="rem-kpi-row"><div class="rem-kpi"><div class="rem-kpi-label">Total Registros Posteriores</div><div class="rem-kpi-val" id="rem_kpi_total">0</div></div><div class="rem-kpi"><div class="rem-kpi-label">Averbadas</div><div class="rem-kpi-val" id="rem_kpi_averb">0</div></div></div><div class="rem-card" style="flex:1;display:flex;flex-direction:column;overflow:hidden;"><span class="rem-label">Matrícula Mãe</span><div style="display:flex;gap:5px;"><input id="rem_mae" class="rem-input" placeholder="000.000" style="flex:1;" onkeydown="if(event.key===\'Enter\'){event.preventDefault();remDefinirMae();setTimeout(()=>{document.getElementById(\'rem_rp_input\').focus();},50);}"><button onclick="remDefinirMae()" class="rem-btn" style="width:auto;padding:7px 11px;margin:0;">+</button></div><span class="rem-label">Registros Posteriores</span><textarea id="rem_rp_input" class="rem-textarea" rows="2" placeholder="Cole aqui"></textarea><button class="rem-btn" onclick="remInserirRP()">⚡ Inserir Dados</button><span class="rem-label">Averbadas (Enter)</span><input id="rem_averb_input" class="rem-input" placeholder="Digite e pressione Enter" onkeydown="if(event.key===\'Enter\')remInserirAverbada()"><span class="rem-label" style="margin-top:20px;">Últimas digitadas</span><div id="rem_historico" style="display:flex;flex-direction:column;gap:4px;overflow-y:auto;flex:1;min-height:0;border-top:1px solid #f1f5f9;padding-top:5px;"></div></div></div><div class="rem-col"><div class="rem-kpi-row"><div class="rem-kpi"><div class="rem-kpi-label">Não Encontradas</div><div class="rem-kpi-val" id="rem_kpi_nao_encontradas">0</div></div><div class="rem-kpi"><div class="rem-kpi-label">Abrir PI</div><div class="rem-kpi-val" id="rem_kpi_saldo" style="color:#f97316;">0</div></div></div><div class="rem-card" style="flex:1;display:flex;flex-direction:column;overflow:hidden;padding-bottom:12px;"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:7px 8px;text-align:center;background:#f8faff;border-bottom:2px solid #e2e8f0;border-radius:8px 8px 0 0;"><span style="font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;">Reg. Posteriores</span><span style="font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;">Averbadas</span><span style="font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;">Consta na Mãe?</span></div><div class="rem-tabela-wrap" id="rem_tabela_wrap"><table class="rem-tabela"><tbody id="rem_tbody"></tbody></table></div></div><button class="rem-btn rem-btn-verde" onclick="remFinalizarAverbadas()">✅ Finalizar Averbadas</button></div><div class="rem-col"><div class="rem-card" style="border:1px solid #e2e8f0;"><div style="font-size:11px;font-weight:650;color:#64748b;text-align:center;">CONFERÊNCIA</div><div style="font-size:10px;color:#94a3b8;text-align:center;" id="rem_conf_label">Conferidas 0 de 0</div><div class="rem-prox-num" id="rem_prox_num">-</div><button class="rem-btn cinza" onclick="remProximaConferencia()" id="rem_btn_prox_start" disabled>Próxima ➡️</button></div><div class="rem-card" style="flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden;"><span class="rem-label" style="margin-top:0;">Matrículas Conferidas</span><textarea id="rem_conferidas_area" class="rem-resultado" readonly placeholder="Aparecerão aqui..."></textarea><button class="rem-btn" onclick="remCopiarConferidas()" style="margin-bottom:5px;">📋 Copiar</button></div><div class="rem-card"><span class="rem-label" style="margin-top:0;">PI Aberto</span><input id="rem_pi" class="rem-input" placeholder="Número do PI" oninput="this.value=this.value.replace(/\\D/g,\'\')"><span class="rem-label" style="margin-top:8px;">Área Responsável</span><input id="rem_area" class="rem-input" placeholder="Ex: Setor de Averbação" oninput="this.value=this.value.toUpperCase()"></div><button id="rem_btn_registrar" class="rem-btn" onclick="remAbrirModalVisualizacao()">👁 Visualizar e Registrar</button></div></div></div><div id="rem_modal_visual" class="rem-modal-overlay" style="display:none;"><div class="rem-modal-box"><div class="rem-modal-titulo">🔍 Conferência Pré-Registro</div><div id="rem_modal_body"></div><div class="rem-modal-footer"><button onclick="remFecharModal()" style="padding:10px 20px;background:#e2e8f0;color:#475569;border:none;border-radius:9px;font-weight:700;cursor:pointer;">✏️ Corrigir</button><button id="rem_btn_confirmar_final" onclick="remExecutarGravacao()" style="padding:10px 20px;background:linear-gradient(135deg,#22c55e,#16a34a);color:white;border:none;border-radius:9px;font-weight:700;cursor:pointer;">✅ Confirmar e Registrar</button></div></div></div>';}
+
+var remState={mae:'',rp:[],averbadas:[],saldo:[],confIdx:0,confOk:[],finalizado:false};
+var remPingInterval=null,remConexaoOk=true;
+function iniciarRemissoes(){remState={mae:'',rp:[],averbadas:[],saldo:[],confIdx:0,confOk:[],finalizado:false};remAtualizar();remIniciarPing();}
+function remIniciarPing(){if(remPingInterval)clearInterval(remPingInterval);remConexaoOk=true;remPingInterval=setInterval(function(){google.script.run.withSuccessHandler(function(){remConexaoOk=true;var badge=document.getElementById('rem_badge_conexao');if(badge){badge.style.background='#22c55e';badge.innerText='Conectado';}var btn=document.getElementById('rem_btn_registrar');if(btn){btn.disabled=false;btn.style.opacity='1';}}).withFailureHandler(function(){remConexaoOk=false;var badge=document.getElementById('rem_badge_conexao');if(badge){badge.style.background='#ef4444';badge.innerText='Conexao perdida - atualize a pagina';}var btn=document.getElementById('rem_btn_registrar');if(btn){btn.disabled=true;btn.style.opacity='.45';}}).pingServidor();},300000);}
+function remNorm(s){return String(s).replace(/[\.\s\-\/]/g,'').replace(/[^0-9a-zA-Z]/g,'').toUpperCase();}
+function remDefinirMae(){var raw=(document.getElementById('rem_mae')||{}).value.trim(),v=remNorm(raw);if(!v){showToast('Informe a Matrícula Mãe');return;}document.getElementById('rem_mae').value=v;remState.mae=v;var hdr=document.querySelector('.header-left');if(hdr)hdr.innerText='Remissão de Matrícula Mãe nº: '+v;showToast('Matrícula Mãe: '+v);}
+function remInserirRP(){var raw=(document.getElementById('rem_rp_input')||{}).value;if(!raw.trim()){showToast('Cole as matrículas primeiro!');return;}var lista=raw.split(/[\n,;\s]+/).map(function(s){return remNorm(s);}).filter(Boolean),novos=0;lista.forEach(function(m){if(!remState.rp.includes(m)){remState.rp.push(m);novos++;}});document.getElementById('rem_rp_input').value='';remAnimar('rem_tabela_wrap');remAtualizar();showToast('✅ '+novos+' matrículas inseridas!');}
+function remInserirAverbada(){var inp=document.getElementById('rem_averb_input');if(!inp)return;var v=remNorm(inp.value.trim());if(!v)return;inp.value=v;if(remState.averbadas.includes(v)){remFlashInput(inp,'#fef9c3','#ca8a04');showToast('⚠️ '+v+' já foi inserida!');inp.select();return;}if(remState.rp.length>0&&!remState.rp.includes(v)){remFlashInput(inp,'#fef2f2','#ef4444');showToast('❌ '+v+' não consta nos Registros Posteriores!');inp.select();return;}remState.averbadas.push(v);inp.value='';remFlashInput(inp,'#f0fdf4','#22c55e');remAtualizar();setTimeout(function(){remHighlightLinha(v);},80);}
+function remFlashInput(el,bg,borda){el.style.transition='background .15s,border-color .15s';el.style.background=bg;el.style.borderColor=borda;setTimeout(function(){el.style.background='';el.style.borderColor='';},900);}
+function remAtualizar(){remState.saldo=remState.rp.filter(function(m){return!remState.averbadas.includes(m);});var eTotal=document.getElementById('rem_kpi_total'),eAverb=document.getElementById('rem_kpi_averb'),eSaldo=document.getElementById('rem_kpi_saldo'),eNE=document.getElementById('rem_kpi_nao_encontradas');if(eTotal)animarNumero(eTotal,remState.rp.length);if(eAverb)animarNumero(eAverb,remState.averbadas.length);if(eSaldo)animarNumero(eSaldo,remState.saldo.length);if(eNE){animarNumero(eNE,remState.saldo.length);eNE.style.color=remState.saldo.length>0?'#ef4444':'#22c55e';}remRenderTabela();remRenderHistorico();remAtualizarConferencia();}
+function remRenderTabela(){var tb=document.getElementById('rem_tbody');if(!tb)return;var html='',ultimaAverb=remState.averbadas.length>0?remState.averbadas[remState.averbadas.length-1]:null;remState.rp.forEach(function(rp){var ok=remState.averbadas.indexOf(rp)>=0;html+='<tr class="'+(ok?'rem-row-ok':'')+'" data-mat="'+rp+'"><td>'+rp+'</td><td>'+(ok?'<span style="color:#10b981;font-weight:700;">'+rp+'</span>':'')+'</td><td>'+(ok?'<span class="rem-check-ok">✔</span>':'<span class="rem-check-pend">✗</span>')+'</td></tr>';if(ok&&rp===ultimaAverb){html+='<tr class="rem-linha-laranja" style="background-color:#ff9900 !important;height:8px !important;"><td style="color:#ff9900 !important;background-color:#ff9900 !important;border:none !important;">-</td><td colspan="2" style="background-color:#ff9900 !important;border:none !important;"></td></tr>';}});tb.innerHTML=html;if(ultimaAverb){setTimeout(function(){var ll=tb.querySelectorAll('.rem-linha-laranja');if(ll.length>0)ll[ll.length-1].scrollIntoView({block:'center',behavior:'smooth'});},60);}}
+function remHighlightLinha(mat){var tb=document.getElementById('rem_tbody');if(!tb)return;var linhas=tb.querySelectorAll('tr[data-mat]');for(var i=0;i<linhas.length;i++){if(linhas[i].getAttribute('data-mat')===mat){var tr=linhas[i],wrap=document.getElementById('rem_tabela_wrap');if(wrap)wrap.scrollTo({top:tr.offsetTop-wrap.clientHeight/2,behavior:'smooth'});var flashes=0,iv=setInterval(function(){tr.style.background=flashes%2===0?'rgba(34,197,94,.35)':'';flashes++;if(flashes>=6)clearInterval(iv);},150);break;}}}
+function remRenderHistorico(){var el=document.getElementById('rem_historico');if(!el)return;var ultimas=remState.averbadas.slice(-500).reverse();el.innerHTML=ultimas.map(function(v){return'<div class="rem-hist-item"><div><div>'+v+'</div></div><div style="display:flex;gap:6px;align-items:center;"><button class="rem-btn-sm" style="background:#f1f5f9;color:#64748b;" onclick="remAbrirObs(\''+v+'\')">Obs</button><button class="rem-btn-sm" style="background:#fef2f2;color:#ef4444;" onclick="remRemover(\''+v+'\')">✕</button></div></div>';}).join('');}
+function remRemover(v){remState.averbadas=remState.averbadas.filter(function(m){return m!==v;});remAtualizar();}
+function remAbrirObs(v){var obs=prompt('Observação para '+v+':','');if(obs!==null)showToast('Obs salva: '+obs);}
+function remAtualizarConferencia(){var saldo=remState.saldo,total=saldo.length,conf=remState.confOk.length;var label=document.getElementById('rem_conf_label'),prox=document.getElementById('rem_prox_num'),area=document.getElementById('rem_conferidas_area');if(label)label.innerText='Conferidas '+conf+' de '+total;if(area)area.value=remState.confOk.join('\n');var btnProx=document.getElementById('rem_btn_prox_start');if(!remState.finalizado){if(prox)prox.innerText='-';if(btnProx){btnProx.disabled=true;btnProx.className='rem-btn cinza';}}else if(conf>=total&&total>0){if(prox)prox.innerHTML='<span style="color:#22c55e;font-size:14px;">✔ Conferidas!</span>';if(btnProx){btnProx.disabled=true;btnProx.className='rem-btn cinza';}if(area){setTimeout(function(){try{navigator.clipboard.writeText(area.value);}catch(e){}showToast('Copiado!');},500);}}else{var proxVal=saldo[remState.confIdx]||'-';if(prox)prox.innerText=proxVal;if(btnProx){btnProx.disabled=false;btnProx.className='rem-btn';}}}
+function remProximaConferencia(){var matAtual=document.getElementById('rem_prox_num').innerText;if(matAtual&&matAtual!=='-'){var area=document.getElementById('rem_conferidas_area');if(area&&!area.value.includes(matAtual)){area.value+=matAtual+'\n';area.scrollTop=area.scrollHeight;}navigator.clipboard.writeText(matAtual);}var saldo=remState.saldo;if(remState.confIdx>=saldo.length)return;var matProx=saldo[remState.confIdx];remState.confOk.push(matProx);remState.confIdx++;remAtualizarConferencia();}
+function remFinalizarAverbadas(){if(!remState.rp.length){showToast('Insira os Registros Posteriores primeiro!');return;}remState.finalizado=true;remState.confIdx=0;remState.confOk=[];remAtualizar();showToast('✅ Averbadas finalizadas! Clique em Próxima para conferir.');setTimeout(function(){var btn=document.getElementById('rem_btn_prox_start');if(btn){btn.disabled=false;btn.className='rem-btn';}},300);}
+function remCopiarConferidas(){var el=document.getElementById('rem_conferidas_area');if(!el||!el.value){showToast('Nada para copiar.');return;}try{navigator.clipboard.writeText(el.value).then(function(){showToast('📋 Copiado!');});}catch(e){el.select();document.execCommand('copy');showToast('📋 Copiado!');}}
+function remAbrirModalVisualizacao(){if(!remState.mae){showToast('⚠️ Informe a Matricula Mae!');return;}if(!remState.rp.length){showToast('⚠️ Insira os Registros Posteriores!');return;}var pi=(document.getElementById('rem_pi')||{}).value.trim(),area=(document.getElementById('rem_area')||{}).value.trim();if(!pi){showToast('⚠️ Informe o numero do PI!');return;}var modal=document.getElementById('rem_modal_visual'),body=document.getElementById('rem_modal_body');if(!modal||!body)return;var saldo=remState.saldo.length,totalFilhas=remState.rp.length,todasMats=[remState.mae];remState.rp.forEach(function(m){if(todasMats.indexOf(m)<0)todasMats.push(m);});var totalLinhas=todasMats.length+1;var html='';html+='<div class="rem-resumo-item"><span class="rem-resumo-label">Matricula Mae:</span> '+remState.mae+'</div>';html+='<div class="rem-resumo-item"><span class="rem-resumo-label">Total de Filhas (RP):</span> '+totalFilhas+'</div>';html+='<div class="rem-resumo-item"><span class="rem-resumo-label">Averbadas:</span> '+remState.averbadas.length+'</div>';html+='<div class="rem-resumo-item"><span class="rem-resumo-label">Saldo Pendente (PI):</span> <strong style="color:#ef4444;">'+saldo+'</strong></div>';html+='<div class="rem-resumo-item"><span class="rem-resumo-label">Numero do PI:</span> '+pi+'</div>';html+='<div class="rem-resumo-item"><span class="rem-resumo-label">Area Responsavel:</span> '+(area||'-')+'</div>';html+='<div class="rem-alerta-pi">⚠️ <strong>Atenção:</strong> Serão registradas <strong>'+totalLinhas+'</strong> linhas na planilha (Mãe + Filhas).</div>';body.innerHTML=html;var btn=document.getElementById('rem_btn_confirmar_final');if(btn){btn.disabled=false;btn.innerText='✅ Confirmar e Registrar';}modal.style.display='flex';}
+function remExecutarGravacao(){var btn=document.getElementById('rem_btn_confirmar_final');if(btn){btn.disabled=true;btn.innerText='Gravando... aguarde';}var pi=(document.getElementById('rem_pi')||{}).value.trim(),area=(document.getElementById('rem_area')||{}).value.trim();var agora=new Date(),meses=['Janeiro','Fevereiro','Marco','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],mesAno=meses[agora.getMonth()]+'/'+agora.getFullYear(),usuario=window.usuarioLogado?window.usuarioLogado.nome:'desconhecido';var todasMats=[remState.mae];remState.rp.forEach(function(m){if(todasMats.indexOf(m)<0)todasMats.push(m);});var linhas=todasMats.map(function(mat){var tipo=mat===remState.mae?'Matrícula Mãe':'Matrícula Filha',consta=(mat===remState.mae||remState.averbadas.indexOf(mat)>=0)?'SIM':'NÃO';return{matricula:mat,tipo:tipo,consta:consta,responsavel:usuario,mesAno:mesAno,pi:pi,status:'EM ANDAMENTO',area:area,obs:''};});linhas.push({matricula:'-',tipo:'',consta:'',responsavel:'',mesAno:'',pi:'',status:'',area:'',obs:''});google.script.run.withSuccessHandler(function(res){showToast('✅ Registrado com sucesso!');remFecharModal();remLimparCompleto();}).withFailureHandler(function(err){var msg=err&&err.message?err.message:'Erro desconhecido';showToast('⚠️ '+msg);if(btn){btn.disabled=false;btn.innerText='✅ Confirmar e Registrar';}}).salvarRemissoes({mae:remState.mae,linhas:linhas,pi:pi,usuario:usuario});}
+function remFecharModal(){var modal=document.getElementById('rem_modal_visual');if(modal)modal.style.display='none';}
+function remLimparCompleto(){remState={mae:'',rp:[],averbadas:[],saldo:[],confIdx:0,confOk:[],finalizado:false};var campos=['rem_mae','rem_rp_input','rem_averb_input','rem_pi','rem_area'];campos.forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});var eTotal=document.getElementById('rem_kpi_total'),eAverb=document.getElementById('rem_kpi_averb'),eSaldo=document.getElementById('rem_kpi_saldo');if(eTotal)animarNumero(eTotal,0);if(eAverb)animarNumero(eAverb,0);if(eSaldo)animarNumero(eSaldo,0);var tb=document.getElementById('rem_tbody');if(tb)tb.innerHTML='';var hist=document.getElementById('rem_historico');if(hist)hist.innerHTML='';var label=document.getElementById('rem_conf_label');if(label)label.innerText='Conferidas 0 de 0';var prox=document.getElementById('rem_prox_num');if(prox)prox.innerText='-';var btnProx=document.getElementById('rem_btn_prox_start');if(btnProx){btnProx.disabled=true;btnProx.className='rem-btn cinza';}var confArea=document.getElementById('rem_conferidas_area');if(confArea)confArea.value='';remIniciarPing();}
+function remAnimar(id){var el=document.getElementById(id);if(!el)return;el.style.transition='box-shadow .3s';el.style.boxShadow='0 0 0 3px rgba(34,197,94,.4)';setTimeout(function(){el.style.boxShadow='';},600);}
+</script>
+</body>
+</html>
